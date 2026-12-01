@@ -1,0 +1,584 @@
+{
+  "area": {
+    "name": "Reem Island",
+    "emirate": "Abu Dhabi"
+  },
+  "brand": {
+    "name": "Reem Island Apartments",
+    "logo": {
+      "src": "/images/logo.svg",
+      "alt": "Reem Island Apartments logo"
+    },
+    "companyName": "",
+    "colours": {
+      "action": "#0b3fd1",
+      "ink": "#0c1a4b",
+      "tint": "#eef3fb",
+      "accent": "#e2a13a"
+    }
+  },
+  "contact": {
+    "phone": "",
+    "whatsapp": "",
+    "email": ""
+  },
+  "analytics": {
+    "ga4Id": ""
+  },
+  "seo": {
+    "title": "Reem Island Apartments to Rent or Buy | Agent-Led Search in Abu Dhabi",
+    "description": "Tell us the bedrooms and budget you want on Reem Island and an agent will contact you with suitable apartments. Includes a guide to towers, schools, parks and transport.",
+    "privacyTitle": "Privacy Notice | Reem Island Apartments",
+    "privacyDescription": "How Reem Island Apartments uses the details you share in an apartment enquiry."
+  },
+  "hero": {
+    "heading": "Get matched with your ideal Reem Island apartment",
+    "intro": "Tell us what you’re looking for and one of our agents will contact you to help you find a suitable apartment.",
+    "image": {
+      "src": "/images/hero.avif",
+      "alt": "Reem Island skyline"
+    },
+    "teasers": [
+      {
+        "title": "Buildings",
+        "text": "Explore residential buildings on Reem Island",
+        "href": "#buildings",
+        "image": {
+          "src": "/images/the-bridges.avif",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Area Guide",
+        "text": "Parks, schools, dining and getting around",
+        "href": "#area-guide",
+        "image": {
+          "src": "/images/parks.avif",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "form": {
+    "bedrooms": [
+      "Any",
+      "Studio",
+      "1 bedroom",
+      "2 bedrooms",
+      "3 bedrooms",
+      "4 or more bedrooms"
+    ],
+    "rentBudgets": [
+      "Any",
+      "Up to 60,000",
+      "60,000 to 90,000",
+      "90,000 to 130,000",
+      "130,000 to 180,000",
+      "Over 180,000"
+    ],
+    "buyBudgets": [
+      "Any",
+      "Up to 800,000",
+      "800,000 to 1.2 million",
+      "1.2 to 2 million",
+      "2 to 3.5 million",
+      "Over 3.5 million"
+    ]
+  },
+  "buildings": {
+    "title": "Residential buildings on Reem Island",
+    "intro": "From the Shams towers in the east to Marina Square in the west. Pick a building to add it to your enquiry, or leave it open and let an agent suggest a few.",
+    "items": [
+      {
+        "name": "Sun Tower",
+        "image": {
+          "src": "/images/sun-tower.avif",
+          "alt": "Sun Tower, Reem Island"
+        },
+        "location": "Shams",
+        "homes": "1 to 3‑bed apartments, 4‑bed penthouses",
+        "facilities": [
+          "Pools",
+          "Gyms",
+          "Spa",
+          "Tennis and squash"
+        ],
+        "parking": "Basement parking, plus visitor spaces",
+        "nearby": "Connected to Shams Boutik mall"
+      },
+      {
+        "name": "Sky Tower",
+        "image": {
+          "src": "/images/sky-tower.avif",
+          "alt": "Sky Tower, Reem Island"
+        },
+        "location": "Shams Gate District",
+        "homes": "1 to 4‑bed apartments, duplex penthouses",
+        "facilities": [
+          "Pools",
+          "Gym",
+          "Spa",
+          "Tennis and squash"
+        ],
+        "parking": "Allocated basement parking, plus visitor spaces",
+        "nearby": "Connected to Shams Boutik mall"
+      },
+      {
+        "name": "The Gate Tower 1",
+        "image": {
+          "src": "/images/the-gate-tower-1.avif",
+          "alt": "The Gate Tower 1, Reem Island"
+        },
+        "location": "Gate Towers, Shams",
+        "homes": "Studios to 3‑bed apartments, penthouses",
+        "facilities": [
+          "Pools",
+          "Gym",
+          "Courts",
+          "Running track"
+        ],
+        "parking": "Dedicated parking, limited for visitors",
+        "nearby": "Al Fay Park and Shams Boutik mall"
+      },
+      {
+        "name": "The Bridges",
+        "image": {
+          "src": "/images/the-bridges.avif",
+          "alt": "The Bridges, Reem Island"
+        },
+        "location": "Canalside, Shams",
+        "homes": "Studios to 3‑bed apartments",
+        "facilities": [
+          "Pools",
+          "Gyms",
+          "Play areas",
+          "Concierge"
+        ],
+        "parking": "One underground parking space, plus guest parking",
+        "nearby": "Canal path and urban park"
+      },
+      {
+        "name": "Yasmina Residence",
+        "image": {
+          "src": "/images/yasmina-residence.avif",
+          "alt": "Yasmina Residence, Reem Island"
+        },
+        "location": "By the mangroves, Shams",
+        "homes": "1 to 3‑bed apartments, duplexes",
+        "facilities": [
+          "Beach",
+          "Pool",
+          "Gym",
+          "Sauna"
+        ],
+        "parking": "Basement parking for residents and guests",
+        "nearby": "Reem Central Park and Waitrose"
+      },
+      {
+        "name": "Mangrove Place",
+        "image": {
+          "src": "/images/mangrove-place.avif",
+          "alt": "Mangrove Place, Reem Island"
+        },
+        "location": "Opposite Shams Boutik mall",
+        "homes": "1 to 3‑bed apartments, 4‑bed townhouses",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Play area",
+          "Prayer area"
+        ],
+        "parking": "Covered parking, with valet for guests",
+        "nearby": "Marjouha and Kenzi restaurants"
+      },
+      {
+        "name": "Marina Heights 2",
+        "image": {
+          "src": "/images/marina-heights-2.avif",
+          "alt": "Marina Heights 2, Reem Island"
+        },
+        "location": "Marina Square",
+        "homes": "Studios to 2‑bed apartments, 5‑bed penthouses",
+        "facilities": [
+          "Pools",
+          "Gym",
+          "Gardens",
+          "Concierge"
+        ],
+        "parking": "Basement parking for tenants only",
+        "nearby": "Carrefour in Paragon Bay Mall"
+      },
+      {
+        "name": "Sigma Tower",
+        "image": {
+          "src": "/images/sigma-tower.avif",
+          "alt": "Sigma Tower, Reem Island"
+        },
+        "location": "Solaris Towers, Al Rayfah Street",
+        "homes": "Studios to 3‑bed apartments, 4‑bed penthouses",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Play area",
+          "Event hall"
+        ],
+        "parking": "Covered parking, with valet for visitors",
+        "nearby": "Route 65 bus stop"
+      }
+    ]
+  },
+  "guide": {
+    "title": "Living on Reem Island",
+    "intro": "What is on the island, what is just off it, and where to check before you go.",
+    "sections": [
+      {
+        "id": "parks",
+        "navLabel": "Parks",
+        "title": "Parks and attractions",
+        "intro": "The two main parks are both at the Shams end of the island. Reem Mall adds indoor attractions for the hotter months.",
+        "image": {
+          "src": "/images/parks.avif",
+          "alt": "A park on Reem Island"
+        },
+        "items": [
+          {
+            "name": "Al Fay Park",
+            "meta": "Beside the Gate Towers",
+            "detail": "A 27,500 sq m park planted with about 2,000 local trees. It opened with basketball and futsal courts, a skatepark, climbing walls, table tennis, a soft play area and fountains.",
+            "links": [
+              {
+                "label": "View map",
+                "url": "https://www.google.com/maps/search/?api=1&query=Al+Fay+Park+Abu+Dhabi"
+              }
+            ]
+          },
+          {
+            "name": "Reem Central Park",
+            "meta": "Shams, near Repton’s Rose Campus",
+            "detail": "Opened in 2018 with a skating area, playground, sports facilities, community lawn, canal walk and city beach. Some guides have listed it as temporarily closed, so check what is open before visiting.",
+            "links": [
+              {
+                "label": "View map",
+                "url": "https://www.google.com/maps/search/?api=1&query=Reem+Central+Park+Abu+Dhabi"
+              }
+            ]
+          },
+          {
+            "name": "Snow Abu Dhabi",
+            "meta": "Reem Mall",
+            "detail": "An indoor snow park. Use the mall’s car park, which has more than 6,800 spaces.",
+            "links": [
+              {
+                "label": "View map",
+                "url": "https://www.google.com/maps/search/?api=1&query=Snow+Abu+Dhabi"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schools",
+        "navLabel": "Schools",
+        "title": "Schools and nurseries",
+        "intro": "Three all-through schools are on the island. Contact each one for places, fees and transport.",
+        "image": {
+          "src": "/images/schools.avif",
+          "alt": "A modern school campus courtyard"
+        },
+        "items": [
+          {
+            "name": "Repton Abu Dhabi",
+            "meta": "On the island. Ages 3 to 18",
+            "detail": "British curriculum over two campuses: Rose Campus for Nursery to Year 1, and Fry Campus for Years 2 to 13.",
+            "links": [
+              {
+                "label": "Official website",
+                "url": "https://www.reptonabudhabi.org/"
+              }
+            ]
+          },
+          {
+            "name": "GEMS World Academy",
+            "meta": "Najmat, on the island. FS1 to Year 13",
+            "detail": "An International Baccalaureate pathway. The school describes itself as a candidate school for the IB Diploma, so confirm the current status for older students.",
+            "links": [
+              {
+                "label": "Official website",
+                "url": "https://www.gemsworldacademy-abudhabi.com/"
+              }
+            ]
+          },
+          {
+            "name": "Nord Anglia International School",
+            "meta": "On the island. From age 3, with a sixth form",
+            "detail": "A purpose-built campus covering early years, primary, secondary and sixth form. Ask the school about the curriculum for your child’s age.",
+            "links": [
+              {
+                "label": "Official website",
+                "url": "https://www.nordangliaeducation.com/nas-abu-dhabi"
+              }
+            ]
+          },
+          {
+            "name": "Redwood Montessori Nursery",
+            "meta": "On the island, at The Arc and Shams Boutik",
+            "detail": "A Montessori nursery listed at two sites close to the Shams towers. Call ahead to confirm places and ages.",
+            "links": [
+              {
+                "label": "Official website",
+                "url": "https://www.theredwoodnursery.com/"
+              }
+            ]
+          },
+          {
+            "name": "Hummingbird Early Learning Centre",
+            "meta": "On the island, at Amaya Towers",
+            "detail": "Follows the British early years framework. Ask the nursery which ages it takes.",
+            "links": [
+              {
+                "label": "Official website",
+                "url": "https://hummingbird.ae/"
+              }
+            ]
+          },
+          {
+            "name": "Cranleigh Abu Dhabi",
+            "meta": "Neighbouring area: Saadiyat Island",
+            "detail": "A British curriculum school listed from early years to Year 13.",
+            "links": [
+              {
+                "label": "Official website",
+                "url": "https://www.cranleigh.ae/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "amenities",
+        "navLabel": "Shops and health",
+        "title": "Shops, health and everyday services",
+        "intro": "Shams Boutik serves the eastern towers, Paragon Bay Mall the west, and Reem Mall in Najmat is the largest centre.",
+        "image": {
+          "src": "/images/amenities.avif",
+          "alt": "Shopping on Reem Island"
+        },
+        "items": [
+          {
+            "name": "Reem Mall",
+            "meta": "Najmat. Shopping centre",
+            "detail": "More than 400 brands, including Carrefour and Grandiose for groceries, Decathlon, Home Centre and VOX Cinemas, with more than 6,800 parking spaces.",
+            "links": []
+          },
+          {
+            "name": "Shams Boutik",
+            "meta": "Shams. Neighbourhood mall",
+            "detail": "A short walk from Sun, Sky and the Gate Towers, with a Waitrose supermarket, cafés and restaurants.",
+            "links": []
+          },
+          {
+            "name": "Paragon Bay Mall",
+            "meta": "Western side of the island",
+            "detail": "The closest shopping stop for Marina Heights 2, with a Carrefour.",
+            "links": []
+          },
+          {
+            "name": "Mediclinic Reem Mall",
+            "meta": "Najmat. Clinic, pharmacy and laboratory",
+            "detail": "Family medicine, dentistry, dermatology, cardiology, women’s health and more. Open daily from 9am to 10pm, with parking on level 2 of the podium.",
+            "links": []
+          },
+          {
+            "name": "Burjeel Day Surgery Center",
+            "meta": "On the island. Outpatient care and day surgery",
+            "detail": "Covers day surgery, endoscopy, orthopaedics, paediatrics, ENT and dentistry, among other specialities.",
+            "links": []
+          },
+          {
+            "name": "Fitness First and Primal Gym",
+            "meta": "Gyms",
+            "detail": "Both are listed on the island. Many towers also have their own gym for residents.",
+            "links": []
+          }
+        ]
+      },
+      {
+        "id": "dining",
+        "navLabel": "Dining",
+        "title": "Restaurants and cafés",
+        "intro": "A sample across three parts of the island. Check hours with the restaurant, as they change.",
+        "image": {
+          "src": "/images/dining.avif",
+          "alt": "A waterfront restaurant terrace at golden hour"
+        },
+        "items": [
+          {
+            "name": "Cafe James",
+            "meta": "Shams Boutik. American café and bistro",
+            "detail": "Breakfast, lunch and dinner, with outdoor seating.",
+            "links": []
+          },
+          {
+            "name": "Marjouha",
+            "meta": "Mangrove Place. Lebanese",
+            "detail": "On floor B1, opposite Shams Boutik, and listed as open from breakfast.",
+            "links": []
+          },
+          {
+            "name": "Kenzi Restaurant",
+            "meta": "Mangrove Place. Moroccan",
+            "detail": "Listed as open from midday until late.",
+            "links": []
+          },
+          {
+            "name": "Sushi Library",
+            "meta": "Najmat. Japanese",
+            "detail": "A smaller, intimate room on Hazza Bin Zayed Street.",
+            "links": []
+          },
+          {
+            "name": "Nando’s",
+            "meta": "Shams Boutik. Peri-peri chicken",
+            "detail": "Dine in or take away.",
+            "links": []
+          },
+          {
+            "name": "Eataly",
+            "meta": "Reem Mall, ground floor. Italian café and restaurant",
+            "detail": "One of more than 85 places to eat listed by the mall.",
+            "links": []
+          }
+        ]
+      }
+    ]
+  },
+  "transport": {
+    "title": "Roads and public transport",
+    "intro": "Bridges link the island to the rest of the city, and they can be slow at rush hour. Buses run from the Shams side.",
+    "items": [
+      {
+        "name": "Bridges to the E12",
+        "meta": "Saadiyat, Zayed Port and the Dubai direction",
+        "detail": "Two marine bridges opened in March 2026, linking the island to Sheikh Khalifa Bin Zayed Highway (E12). They are an alternative to Hamdan Bin Mohammed Street and Mina Road, and include 2 km of walking and cycling tracks.",
+        "links": []
+      },
+      {
+        "name": "Main roads",
+        "meta": "Al Reem Street and Hazza Bin Zayed the First Street",
+        "detail": "Al Reem Street and Hazza Bin Zayed the First Street are the main routes named in local guides for getting on and around the island.",
+        "links": []
+      },
+      {
+        "name": "Bus route 65",
+        "meta": "Shams Boutik to Marina Mall",
+        "detail": "A green bus service between Shams Boutik and Marina Mall. There is a stop on Al Rayfah Street. Other routes also serve the island and change from time to time, so plan your journey with Abu Dhabi Mobility.",
+        "links": []
+      },
+      {
+        "name": "Parking",
+        "meta": "Residents and visitors",
+        "detail": "Most buildings have basement or podium parking. Visitors use paid zones and short-stay parking near shops. Ask your agent how many spaces come with a home.",
+        "links": []
+      }
+    ],
+    "journeysTitle": "Approximate journey times",
+    "journeysNote": "Published estimates for a normal drive. Allow longer at peak times.",
+    "journeys": [
+      {
+        "from": "Reem Island",
+        "to": "Abu Dhabi Corniche",
+        "mode": "Car",
+        "time": "About 10 to 15 min",
+        "fromPoint": [
+          24.4967,
+          54.403
+        ],
+        "toPoint": [
+          24.4879,
+          54.3527
+        ],
+        "map": "/images/maps/reem-island-1.svg"
+      },
+      {
+        "from": "Yasmina Residence",
+        "to": "Abu Dhabi Mall",
+        "mode": "Car",
+        "time": "About 9 min",
+        "fromPoint": [
+          24.4991291,
+          54.4091916
+        ],
+        "toPoint": [
+          24.4961,
+          54.3826
+        ],
+        "map": "/images/maps/reem-island-2.svg"
+      },
+      {
+        "from": "Yasmina Residence",
+        "to": "Zayed International Airport",
+        "mode": "Car",
+        "time": "About 25 min",
+        "fromPoint": [
+          24.4991291,
+          54.4091916
+        ],
+        "toPoint": [
+          24.4538159,
+          54.6406357
+        ],
+        "map": "/images/maps/reem-island-3.svg"
+      },
+      {
+        "from": "Sun Tower",
+        "to": "Repton Abu Dhabi",
+        "mode": "Car",
+        "time": "About 5 min",
+        "fromPoint": [
+          24.4960823,
+          54.4068456
+        ],
+        "toPoint": [
+          24.5071538,
+          54.4069796
+        ],
+        "map": "/images/maps/reem-island-4.svg"
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Tell us what you need on Reem Island",
+    "body": "Share your bedrooms and budget, and an agent will contact you to talk through suitable apartments.",
+    "button": "Start your enquiry"
+  },
+  "privacy": {
+    "updatedOn": "1 December 2026",
+    "intro": "This notice explains what happens to the details you share when you send an apartment enquiry through this website.",
+    "sections": [
+      {
+        "title": "What we collect",
+        "body": "Your name, the phone number or email address you give us, and your apartment preferences: rent or buy, bedrooms, budget and any building you chose. We also record the area and the page you enquired from."
+      },
+      {
+        "title": "How we use it",
+        "body": "We use your details to contact you about your apartment enquiry and help you find a suitable home. Your enquiry is sent by email to our lead inbox, where our agents follow it up."
+      },
+      {
+        "title": "Who sees it",
+        "body": "Our agents, and the hosting and email providers that run this website and inbox. The form uses Google reCAPTCHA to stop automated submissions, so Google receives information about your visit when you use it. We do not sell your details."
+      },
+      {
+        "title": "Website analytics",
+        "body": "We may measure visits and how people move through the enquiry form. We do not send your name, phone number, email address or building choice to analytics."
+      },
+      {
+        "title": "How long we keep it",
+        "body": "We keep enquiries for as long as needed to help with your request and meet our legal obligations, then delete them."
+      },
+      {
+        "title": "Your choices",
+        "body": "You can ask to see, correct or delete your details, or ask us to stop contacting you, by using the contact details on this website or replying to any message from our agents."
+      }
+    ]
+  }
+}
