@@ -1,18 +1,55 @@
 @import "tailwindcss";
 
-/* Brand colours come from the content file; layout.tsx sets the --brand-* values. */
+/* Dark mode follows the system setting until the visitor chooses with the header switch. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Brand colours come from the content file; layout.tsx sets the --brand-* values.
+ * Light mode uses them directly. Dark mode swaps in deep backgrounds and lighter text.
+ */
+:root {
+  color-scheme: light;
+  --c-surface: #fff;
+  --c-card: #fff;
+  --c-ink: var(--brand-ink);
+  --c-tint: var(--brand-tint);
+  --c-action: var(--brand-action);
+  --c-on-action: #fff;
+  --c-action-hover: var(--brand-ink);
+  --c-deep: var(--brand-ink);
+  --c-danger: #b3261e;
+  --c-shadow: rgb(12 26 75 / 0.28);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-surface: #0a1020;
+  --c-card: #121a2f;
+  --c-ink: #eef2fb;
+  --c-tint: #172139;
+  --c-action: #8fa9ff;
+  --c-on-action: #0a1020;
+  --c-action-hover: #c2d0ff;
+  --c-deep: #050912;
+  --c-danger: #ff8a80;
+  --c-shadow: rgb(0 0 0 / 0.6);
+}
+
 @theme inline {
-  --color-action: var(--brand-action);
-  --color-ink: var(--brand-ink);
-  --color-tint: var(--brand-tint);
+  --color-surface: var(--c-surface);
+  --color-card: var(--c-card);
+  --color-action: var(--c-action);
+  --color-on-action: var(--c-on-action);
+  --color-ink: var(--c-ink);
+  --color-tint: var(--c-tint);
+  --color-deep: var(--c-deep);
   --color-accent: var(--brand-accent);
-  --color-body: color-mix(in oklab, var(--brand-ink) 76%, white);
-  --color-line: color-mix(in oklab, var(--brand-ink) 13%, white);
-  --color-field: color-mix(in oklab, var(--brand-ink) 48%, white);
-  --color-danger: #b3261e;
+  --color-body: color-mix(in oklab, var(--c-ink) 76%, var(--c-surface));
+  --color-line: color-mix(in oklab, var(--c-ink) 13%, var(--c-surface));
+  --color-field: color-mix(in oklab, var(--c-ink) 48%, var(--c-surface));
+  --color-danger: var(--c-danger);
   --font-sans: var(--font-figtree);
   --font-display: var(--font-marcellus);
-  --shadow-card: 0 1px 2px rgb(12 26 75 / 0.05), 0 18px 48px -20px rgb(12 26 75 / 0.28);
+  --shadow-card: 0 1px 2px rgb(12 26 75 / 0.05), 0 18px 48px -20px var(--c-shadow);
 }
 
 @layer base {
@@ -30,7 +67,7 @@
     }
   }
   body {
-    @apply bg-white font-sans text-base leading-relaxed text-body antialiased;
+    @apply bg-surface font-sans text-base leading-relaxed text-body antialiased;
   }
   h1,
   h2,
@@ -42,7 +79,7 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--brand-action);
+    outline: 3px solid var(--c-action);
     outline-offset: 2px;
   }
   [tabindex="-1"]:focus-visible {
@@ -97,7 +134,7 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  color: var(--brand-action);
+  color: var(--c-action);
   &:hover {
     text-decoration-thickness: 2px;
   }
@@ -116,10 +153,10 @@
 }
 
 @utility btn-primary {
-  background: var(--brand-action);
-  color: white;
+  background: var(--c-action);
+  color: var(--c-on-action);
   &:hover:not(:disabled) {
-    background: var(--brand-ink);
+    background: var(--c-action-hover);
   }
   &:disabled {
     opacity: 0.65;
@@ -128,11 +165,11 @@
 }
 
 @utility btn-soft {
-  background: var(--brand-tint);
-  color: var(--brand-action);
+  background: var(--c-tint);
+  color: var(--c-action);
   &:hover {
-    background: var(--brand-action);
-    color: white;
+    background: var(--c-action);
+    color: var(--c-on-action);
   }
 }
 
@@ -142,9 +179,9 @@
   min-height: 3.125rem;
   border-radius: 0.625rem;
   border: 1px solid var(--color-field);
-  background-color: white;
+  background-color: var(--c-card);
   padding: 0.625rem 0.875rem;
-  color: var(--brand-ink);
+  color: var(--c-ink);
   &[aria-invalid="true"] {
     border-color: var(--color-danger);
     box-shadow: 0 0 0 1px var(--color-danger);
@@ -157,6 +194,9 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230c1a4b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
+  @variant dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c5cde3' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  }
 }
 
 /* Photographs ease out of a slight zoom as they scroll into view, where supported. */

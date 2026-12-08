@@ -5,8 +5,22 @@ import { Wordmark } from "@/components/Wordmark";
 import { getContent } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { seo } = await getContent();
-  return { title: seo.privacyTitle, description: seo.privacyDescription, alternates: { canonical: "/privacy" } };
+  const { seo, brand } = await getContent();
+  return {
+    title: seo.privacyTitle,
+    description: seo.privacyDescription,
+    alternates: { canonical: "/privacy/" },
+    openGraph: {
+      type: "website",
+      url: "/privacy/",
+      siteName: brand.name,
+      locale: "en_AE",
+      title: seo.privacyTitle,
+      description: seo.privacyDescription,
+      images: [{ url: "/images/og/home.jpg", width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary", title: seo.privacyTitle, description: seo.privacyDescription },
+  };
 }
 
 export default async function Privacy() {

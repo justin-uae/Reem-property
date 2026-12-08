@@ -5,9 +5,9 @@ import { Entries } from "./Guide";
 export function Transport({ content }: { content: Content }) {
   const t = content.transport;
   return (
-    <section id="transport" className="band">
+    <section id="transport" aria-labelledby="transport-title" className="band scroll-mt-20">
       <div className="wrap">
-        <h2 className="title-lg">{t.title}</h2>
+        <h2 id="transport-title" className="title-lg">{t.title}</h2>
         <p className="lead mt-4 max-w-2xl text-balance">{t.intro}</p>
         <Entries items={t.items} heading="h3" columns="sm:grid-cols-2" />
         {t.journeys.length > 0 && (

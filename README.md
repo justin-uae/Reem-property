@@ -22,10 +22,17 @@ To test with another browser, set `BROWSER_CHANNEL=chrome`.
 
 | What | Where |
 | --- | --- |
-| All copy, contacts, colours, images, buildings and guide | `content/reem-island.json` |
+| All copy, contacts, colours, images, towers, form options and guide | `content/reem-island.json` |
 | Rules the content must meet | `src/lib/schema.ts` |
 | Enquiry form | `src/components/EnquiryForm.tsx` |
 | Enquiry handler: validation, reCAPTCHA and email | `public/contact.php` |
+| Area guide pages (`/guides/`) | `content/guides/<area>/*.md` |
+| Tower pages (`/towers/` and one page per tower) | Towers in `buildings` in the content file; page text in `src/app/towers/[slug]/page.tsx`; districts in `src/lib/districts.ts` |
+| Off-plan pages (`/off-plan/` and one page per project) | `content/off-plan/<area>/*.md` |
+| Area guide page (`/area-guide/`) | `guide` and `transport` in the content file |
+| Contact page (`/contact/`) | `src/app/contact/page.tsx`, text in `contactPage` |
+| Country codes and flags | `src/lib/countries.ts`, then `node scripts/make-flags.mjs` |
+| Light and dark colours | `src/app/globals.css` |
 | Analytics events | `src/lib/analytics.ts` |
 | Facts, images and inputs to approve | `LAUNCH.md` |
 
@@ -38,16 +45,24 @@ Add images to `public/images` with these names. A slot stays a plain block until
 | File | Where it shows | Suggested size |
 | --- | --- | --- |
 | `hero.avif` | Beside the form | 1800 x 1600 |
-| `sun-tower.avif` | Sun Tower card | 1200 x 675 |
-| `sky-tower.avif` | Sky Tower card | 1200 x 675 |
-| `the-gate-tower-1.avif` | The Gate Tower 1 card | 1200 x 800 |
-| `the-bridges.avif` | The Bridges card | 1200 x 800 |
-| `yasmina-residence.avif` | Yasmina Residence card | 1200 x 800 |
-| `mangrove-place.avif` | Mangrove Place card | 1200 x 800 |
-| `marina-heights-2.avif` | Marina Heights 2 card | 1200 x 800 |
-| `sigma-tower.avif` | Sigma Tower card | 1200 x 800 |
+| `tower-<name>.avif` | Tower cards, one per tower | 1200 x 900 |
+| `offplan-<file name>.avif` | Off-plan cards and pages, plus a 1200 x 630 JPEG in `og/` | 1200 x 800 |
 | `parks.avif`, `schools.avif`, `dining.avif` | Guide topic banners | 1536 x 864 |
 | `amenities.avif` | Guide topic banner | 1536 x 864 |
+
+### Area guides
+
+Each file in `content/guides/reem-island/` becomes a page at `/guides/<file name>/`, and is added to the guides page and the sitemap automatically. A file starts with a JSON header (search title up to 60 characters, description up to 160, category, image alt text, three related guides and FAQs), then a line with `---`, then the text. The build stops if a header breaks these rules or a link points to a guide that does not exist.
+
+Each guide's image is `public/images/guide-<file name>.avif` (1200 x 800), with a 1200 x 630 JPEG copy in `public/images/og/` for link previews on social media and in messaging apps.
+
+### Off-plan projects
+
+Each file in `content/off-plan/reem-island/` becomes a page at `/off-plan/<file name>/` and a card in the home page's off-plan section, in the order of its `order` number. The header holds the developer, district, property types, launch price, payment plan, handover and FAQs, in the same format as the area guides. The page's enquiry form names the project and starts on Buy.
+
+### Enquiry form
+
+Visitors choose Residential or Commercial and Rent or Buy. Residential asks for bedrooms, Commercial for a property type, each with its own budget lists in `form`. The phone field has a searchable country code list. It starts on the visitor's country, looked up from their IP address at country.is, then the browser's language, then the UAE. An optional additional information box takes up to 1000 characters.
 
 ### Journey maps
 
@@ -71,7 +86,8 @@ Emails come from `noreply@` your domain. Set up SPF and DKIM for it so they do n
 2. Research the guide again for that area. Keep a list of sources as in `LAUNCH.md`, and link schools and parks to official websites or maps.
 3. Add approved images to `public/images`.
 4. Deploy a separate copy with its own `SITE` and `SITE_URL`, and its own keys, inbox, domain, name and area in `contact.php`.
-5. Run through `LAUNCH.md` for the new area, add a property for its domain in Search Console and submit `/sitemap.xml`.
+5. Write that area's guides in `content/guides/<area>/`.
+6. Run through `LAUNCH.md` for the new area, add a property for its domain in Search Console and submit `/sitemap.xml`.
 
 ## Measure results
 

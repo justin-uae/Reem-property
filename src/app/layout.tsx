@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Figtree, Marcellus } from "next/font/google";
 import type { CSSProperties } from "react";
 import { getContent, siteUrl } from "@/lib/content";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
@@ -26,7 +27,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   } as CSSProperties;
 
   return (
-    <html lang="en" style={theme} className={`${figtree.variable} ${marcellus.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" style={theme} className={`${figtree.variable} ${marcellus.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

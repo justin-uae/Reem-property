@@ -5,9 +5,13 @@ import { track } from "@/lib/analytics";
 
 export const ENQUIRY_EVENT = "enquiry:open";
 
-/** Every repeat call to action. Sends the visitor to the one form, with a building if given. */
+/** A building or off-plan project added to the enquiry. */
+export type Pick = { name: string; kind: "Building" | "Project" };
+
+/** Every repeat call to action. Sends the visitor to the form on the page, with a building or project if given. */
 export function EnquiryLink(props: {
   building?: string;
+  kind?: Pick["kind"];
   className?: string;
   children: ReactNode;
 }) {
@@ -16,7 +20,9 @@ export function EnquiryLink(props: {
       href="#enquiry"
       className={props.className}
       onClick={() => {
-        window.dispatchEvent(new CustomEvent(ENQUIRY_EVENT, { detail: props.building ?? null }));
+        window.dispatchEvent(new CustomEvent<Pick | null>(ENQUIRY_EVENT, {
+            detail: props.building ? { name: props.building, kind: props.kind ?? "Building" } : null,
+          }));
       }}
     >
       {props.children}

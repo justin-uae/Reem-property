@@ -74,9 +74,28 @@ Kept here for fact approval. Not shown on the site.
 | Yasmina Residence to Zayed International Airport | [Bayut](https://www.bayut.com/buildings/yasmina-residence) |
 | Sun Tower to Repton Abu Dhabi | [Bayut](https://www.bayut.com/buildings/sun-tower) |
 
+## Area guides (/guides/)
+
+33 guide pages about Reem Island, its districts, and nearby areas and attractions, written on 4 December 2026. Before launch:
+
+- [ ] Someone local reads each guide and confirms the facts, especially fees, deposits, visa and mortgage rules, opening details and anything described as new or planned
+- [ ] The images are AI-generated illustrations, not photographs of the real places. Approve them or replace them with real photos
+- [ ] After launch, add the domain to Google Search Console, submit `/sitemap.xml` and request indexing for `/guides/`
+
+## Towers and off-plan projects
+
+- [ ] Check the 35 towers in the Towers section: names, districts and any details shown. Tower names came from property portals and some details are missing
+- [ ] Check each off-plan project's developer, launch price, payment plan and handover with the developer before launch, and again regularly. Figures came from Bayut's new-projects listing in December 2026
+- [ ] All tower and off-plan images are AI-generated illustrations, not photographs or renders of the real buildings. Approve them or replace them with real photos and the developers' own renders (with permission)
+
+## Enquiry form
+
+- [ ] The default country code comes from country.is, a free service that receives the visitor's IP address. The privacy notice says so. Remove it from `src/components/CountryCode.tsx` if not wanted
+- [ ] Send a commercial enquiry with additional information from the live site and check the email
+
 ## Tests to repeat on the live site
 
 - [ ] Rent and Buy enquiries arrive with area, building, budget, contact details and source page
 - [ ] Phone and WhatsApp links on a real phone
 - [ ] Form on an iPhone and an Android phone
-- [ ] `/sitemap.xml` shows the real domain
+- [ ] `/sitemap.xml` and `/robots.txt` show the real domain

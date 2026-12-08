@@ -6,7 +6,7 @@
   "brand": {
     "name": "Reem Island Apartments",
     "logo": {
-      "src": "/images/logo.svg",
+      "src": "/images/logo.webp",
       "alt": "Reem Island Apartments logo"
     },
     "companyName": "",
@@ -20,40 +20,49 @@
   "contact": {
     "phone": "",
     "whatsapp": "",
-    "email": ""
+    "email": "contact@reemislandapartments.com"
   },
   "analytics": {
     "ga4Id": ""
   },
   "seo": {
-    "title": "Reem Island Apartments to Rent or Buy | Agent-Led Search in Abu Dhabi",
-    "description": "Tell us the bedrooms and budget you want on Reem Island and an agent will contact you with suitable apartments. Includes a guide to towers, schools, parks and transport.",
+    "title": "Reem Island Apartments for Rent or Buy in Al Reem, Abu Dhabi",
+    "description": "Find apartments for rent or sale on Al Reem Island, Abu Dhabi. Browse every tower, off-plan projects and area guides, and get matched with suitable homes.",
     "privacyTitle": "Privacy Notice | Reem Island Apartments",
     "privacyDescription": "How Reem Island Apartments uses the details you share in an apartment enquiry."
   },
   "hero": {
-    "heading": "Get matched with your ideal Reem Island apartment",
-    "intro": "Tell us what you’re looking for and one of our agents will contact you to help you find a suitable apartment.",
+    "heading": "Reem Island apartments for rent or buy",
+    "intro": "Tell us what you are looking for in Al Reem and one of our agents will contact you with apartments that suit you.",
     "image": {
       "src": "/images/hero.avif",
-      "alt": "Reem Island skyline"
+      "alt": "Aerial view of Reem Island at blue hour, with lit residential towers, parks and waterways"
     },
     "teasers": [
       {
-        "title": "Buildings",
-        "text": "Explore residential buildings on Reem Island",
-        "href": "#buildings",
+        "title": "Towers",
+        "text": "Every residential tower on Reem Island",
+        "href": "/towers/",
         "image": {
-          "src": "/images/the-bridges.avif",
+          "src": "/images/tower-the-bridges.avif",
           "alt": ""
         }
       },
       {
         "title": "Area Guide",
         "text": "Parks, schools, dining and getting around",
-        "href": "#area-guide",
+        "href": "/area-guide/",
         "image": {
           "src": "/images/parks.avif",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Off-plan",
+        "text": "New developments with payment plans",
+        "href": "/off-plan/",
+        "image": {
+          "src": "/images/offplan-riviera-residences.avif",
           "alt": ""
         }
       }
@@ -83,33 +92,41 @@
       "1.2 to 2 million",
       "2 to 3.5 million",
       "Over 3.5 million"
+    ],
+    "commercialTypes": [
+      "Any",
+      "Office",
+      "Retail shop",
+      "Showroom",
+      "Restaurant or café space",
+      "Full floor",
+      "Whole building"
+    ],
+    "commercialRentBudgets": [
+      "Any",
+      "Up to 100,000",
+      "100,000 to 250,000",
+      "250,000 to 500,000",
+      "500,000 to 1 million",
+      "Over 1 million"
+    ],
+    "commercialBuyBudgets": [
+      "Any",
+      "Up to 1.5 million",
+      "1.5 to 3 million",
+      "3 to 6 million",
+      "6 to 12 million",
+      "Over 12 million"
     ]
   },
   "buildings": {
-    "title": "Residential buildings on Reem Island",
-    "intro": "From the Shams towers in the east to Marina Square in the west. Pick a building to add it to your enquiry, or leave it open and let an agent suggest a few.",
+    "title": "Residential towers on Reem Island",
+    "intro": "The main residential towers on Al Reem Island, from Shams in the east to Marina Square and City of Lights in the west. Open a tower to see apartments, location and nearby amenities.",
     "items": [
-      {
-        "name": "Sun Tower",
-        "image": {
-          "src": "/images/sun-tower.avif",
-          "alt": "Sun Tower, Reem Island"
-        },
-        "location": "Shams",
-        "homes": "1 to 3‑bed apartments, 4‑bed penthouses",
-        "facilities": [
-          "Pools",
-          "Gyms",
-          "Spa",
-          "Tennis and squash"
-        ],
-        "parking": "Basement parking, plus visitor spaces",
-        "nearby": "Connected to Shams Boutik mall"
-      },
       {
         "name": "Sky Tower",
         "image": {
-          "src": "/images/sky-tower.avif",
+          "src": "/images/tower-sky-tower.avif",
           "alt": "Sky Tower, Reem Island"
         },
         "location": "Shams Gate District",
@@ -121,12 +138,31 @@
           "Tennis and squash"
         ],
         "parking": "Allocated basement parking, plus visitor spaces",
-        "nearby": "Connected to Shams Boutik mall"
+        "nearby": "Connected to Shams Boutik mall",
+        "district": "Shams"
+      },
+      {
+        "name": "Sun Tower",
+        "image": {
+          "src": "/images/tower-sun-tower.avif",
+          "alt": "Sun Tower, Reem Island"
+        },
+        "location": "Shams",
+        "homes": "1 to 3‑bed apartments, 4‑bed penthouses",
+        "facilities": [
+          "Pools",
+          "Gyms",
+          "Spa",
+          "Tennis and squash"
+        ],
+        "parking": "Basement parking, plus visitor spaces",
+        "nearby": "Connected to Shams Boutik mall",
+        "district": "Shams"
       },
       {
         "name": "The Gate Tower 1",
         "image": {
-          "src": "/images/the-gate-tower-1.avif",
+          "src": "/images/tower-the-gate-tower-1.avif",
           "alt": "The Gate Tower 1, Reem Island"
         },
         "location": "Gate Towers, Shams",
@@ -138,12 +174,55 @@
           "Running track"
         ],
         "parking": "Dedicated parking, limited for visitors",
+        "nearby": "Al Fay Park and Shams Boutik mall",
+        "district": "Shams"
+      },
+      {
+        "name": "The Gate Tower 2",
+        "image": {
+          "src": "/images/tower-the-gate-tower-2.avif",
+          "alt": "The Gate Tower 2, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Gate Towers, Shams",
+        "homes": "Part of the three Gate Towers joined at the top by The Arc",
         "nearby": "Al Fay Park and Shams Boutik mall"
+      },
+      {
+        "name": "The Gate Tower 3",
+        "image": {
+          "src": "/images/tower-the-gate-tower-3.avif",
+          "alt": "The Gate Tower 3, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Gate Towers, Shams",
+        "homes": "Part of the three Gate Towers joined at the top by The Arc",
+        "nearby": "Al Fay Park and Shams Boutik mall"
+      },
+      {
+        "name": "Meera Shams Tower 1",
+        "image": {
+          "src": "/images/tower-meera-shams-tower-1.avif",
+          "alt": "Meera Shams Tower 1, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Meera Shams, Shams",
+        "nearby": "Shams Boutik mall and Al Fay Park"
+      },
+      {
+        "name": "Meera Shams Tower 2",
+        "image": {
+          "src": "/images/tower-meera-shams-tower-2.avif",
+          "alt": "Meera Shams Tower 2, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Meera Shams, Shams",
+        "nearby": "Shams Boutik mall and Al Fay Park"
       },
       {
         "name": "The Bridges",
         "image": {
-          "src": "/images/the-bridges.avif",
+          "src": "/images/tower-the-bridges.avif",
           "alt": "The Bridges, Reem Island"
         },
         "location": "Canalside, Shams",
@@ -155,29 +234,13 @@
           "Concierge"
         ],
         "parking": "One underground parking space, plus guest parking",
-        "nearby": "Canal path and urban park"
-      },
-      {
-        "name": "Yasmina Residence",
-        "image": {
-          "src": "/images/yasmina-residence.avif",
-          "alt": "Yasmina Residence, Reem Island"
-        },
-        "location": "By the mangroves, Shams",
-        "homes": "1 to 3‑bed apartments, duplexes",
-        "facilities": [
-          "Beach",
-          "Pool",
-          "Gym",
-          "Sauna"
-        ],
-        "parking": "Basement parking for residents and guests",
-        "nearby": "Reem Central Park and Waitrose"
+        "nearby": "Canal path and urban park",
+        "district": "Shams"
       },
       {
         "name": "Mangrove Place",
         "image": {
-          "src": "/images/mangrove-place.avif",
+          "src": "/images/tower-mangrove-place.avif",
           "alt": "Mangrove Place, Reem Island"
         },
         "location": "Opposite Shams Boutik mall",
@@ -189,12 +252,89 @@
           "Prayer area"
         ],
         "parking": "Covered parking, with valet for guests",
-        "nearby": "Marjouha and Kenzi restaurants"
+        "nearby": "Marjouha and Kenzi restaurants",
+        "district": "Shams"
+      },
+      {
+        "name": "Yasmina Residence",
+        "image": {
+          "src": "/images/tower-yasmina-residence.avif",
+          "alt": "Yasmina Residence, Reem Island"
+        },
+        "location": "By the mangroves, Shams",
+        "homes": "1 to 3‑bed apartments, duplexes",
+        "facilities": [
+          "Beach",
+          "Pool",
+          "Gym",
+          "Sauna"
+        ],
+        "parking": "Basement parking for residents and guests",
+        "nearby": "Reem Central Park and Waitrose",
+        "district": "Shams"
+      },
+      {
+        "name": "Beach Towers",
+        "image": {
+          "src": "/images/tower-beach-towers.avif",
+          "alt": "Beach Towers, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Shams waterfront",
+        "nearby": "Amaya Towers and the Shams waterfront"
+      },
+      {
+        "name": "Amaya Towers",
+        "image": {
+          "src": "/images/tower-amaya-towers.avif",
+          "alt": "Amaya Towers, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Shams waterfront",
+        "homes": "Two 25-storey towers on a shared podium",
+        "nearby": "Beach Towers and the Shams waterfront"
+      },
+      {
+        "name": "Oceanscape",
+        "image": {
+          "src": "/images/tower-oceanscape.avif",
+          "alt": "Oceanscape, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Shams waterfront"
+      },
+      {
+        "name": "Reflection",
+        "image": {
+          "src": "/images/tower-reflection.avif",
+          "alt": "Reflection, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Shams"
+      },
+      {
+        "name": "Parkside Residence",
+        "image": {
+          "src": "/images/tower-parkside-residence.avif",
+          "alt": "Parkside Residence, Reem Island"
+        },
+        "district": "Shams",
+        "location": "Shams"
+      },
+      {
+        "name": "Marina Heights",
+        "image": {
+          "src": "/images/tower-marina-heights.avif",
+          "alt": "Marina Heights, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
       },
       {
         "name": "Marina Heights 2",
         "image": {
-          "src": "/images/marina-heights-2.avif",
+          "src": "/images/tower-marina-heights-2.avif",
           "alt": "Marina Heights 2, Reem Island"
         },
         "location": "Marina Square",
@@ -206,12 +346,93 @@
           "Concierge"
         ],
         "parking": "Basement parking for tenants only",
-        "nearby": "Carrefour in Paragon Bay Mall"
+        "nearby": "Carrefour in Paragon Bay Mall",
+        "district": "Marina Square"
+      },
+      {
+        "name": "Marina Blue Tower",
+        "image": {
+          "src": "/images/tower-marina-blue-tower.avif",
+          "alt": "Marina Blue Tower, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
+      },
+      {
+        "name": "Ocean Terrace",
+        "image": {
+          "src": "/images/tower-ocean-terrace.avif",
+          "alt": "Ocean Terrace, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
+      },
+      {
+        "name": "Tala Tower",
+        "image": {
+          "src": "/images/tower-tala-tower.avif",
+          "alt": "Tala Tower, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
+      },
+      {
+        "name": "RAK Tower",
+        "image": {
+          "src": "/images/tower-rak-tower.avif",
+          "alt": "RAK Tower, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
+      },
+      {
+        "name": "Burooj Views",
+        "image": {
+          "src": "/images/tower-burooj-views.avif",
+          "alt": "Burooj Views, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
+      },
+      {
+        "name": "MAG 5",
+        "image": {
+          "src": "/images/tower-mag-5.avif",
+          "alt": "MAG 5, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
+      },
+      {
+        "name": "Al Maha Tower",
+        "image": {
+          "src": "/images/tower-al-maha-tower.avif",
+          "alt": "Al Maha Tower, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
+      },
+      {
+        "name": "Al Durrah Tower",
+        "image": {
+          "src": "/images/tower-al-durrah-tower.avif",
+          "alt": "Al Durrah Tower, Reem Island"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square",
+        "nearby": "Marina Square promenade"
       },
       {
         "name": "Sigma Tower",
         "image": {
-          "src": "/images/sigma-tower.avif",
+          "src": "/images/tower-sigma-tower.avif",
           "alt": "Sigma Tower, Reem Island"
         },
         "location": "Solaris Towers, Al Rayfah Street",
@@ -223,7 +444,91 @@
           "Event hall"
         ],
         "parking": "Covered parking, with valet for visitors",
-        "nearby": "Route 65 bus stop"
+        "nearby": "Route 65 bus stop",
+        "district": "City of Lights"
+      },
+      {
+        "name": "Hydra Avenue Towers",
+        "image": {
+          "src": "/images/tower-hydra-avenue-towers.avif",
+          "alt": "Hydra Avenue Towers, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "City of Lights"
+      },
+      {
+        "name": "Horizon Towers",
+        "image": {
+          "src": "/images/tower-horizon-towers.avif",
+          "alt": "Horizon Towers, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "City of Lights"
+      },
+      {
+        "name": "Boardwalk Residence",
+        "image": {
+          "src": "/images/tower-boardwalk-residence.avif",
+          "alt": "Boardwalk Residence, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "City of Lights waterfront"
+      },
+      {
+        "name": "Marina Bay",
+        "image": {
+          "src": "/images/tower-marina-bay.avif",
+          "alt": "Marina Bay, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "City of Lights",
+        "homes": "Developed by DAMAC"
+      },
+      {
+        "name": "Radiant Bay",
+        "image": {
+          "src": "/images/tower-radiant-bay.avif",
+          "alt": "Radiant Bay, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "Radiant Square, City of Lights"
+      },
+      {
+        "name": "Radiant Boulevard",
+        "image": {
+          "src": "/images/tower-radiant-boulevard.avif",
+          "alt": "Radiant Boulevard, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "Radiant Square, City of Lights"
+      },
+      {
+        "name": "Radiant Height",
+        "image": {
+          "src": "/images/tower-radiant-height.avif",
+          "alt": "Radiant Height, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "Radiant Square, City of Lights"
+      },
+      {
+        "name": "Radiant Viewz 1",
+        "image": {
+          "src": "/images/tower-radiant-viewz-1.avif",
+          "alt": "Radiant Viewz 1, Reem Island"
+        },
+        "district": "City of Lights",
+        "location": "Radiant Square, City of Lights"
+      },
+      {
+        "name": "Pixel",
+        "image": {
+          "src": "/images/tower-pixel.avif",
+          "alt": "Pixel, Reem Island"
+        },
+        "district": "Makers District",
+        "location": "Makers District",
+        "homes": "Apartments, offices and shops by IMKAN"
       }
     ]
   },
@@ -548,24 +853,28 @@
   },
   "finalCta": {
     "title": "Tell us what you need on Reem Island",
-    "body": "Share your bedrooms and budget, and an agent will contact you to talk through suitable apartments.",
+    "body": "Share what you are looking for, residential or commercial, and an agent will contact you to talk through suitable options.",
     "button": "Start your enquiry"
   },
   "privacy": {
-    "updatedOn": "1 December 2026",
-    "intro": "This notice explains what happens to the details you share when you send an apartment enquiry through this website.",
+    "updatedOn": "4 December 2026",
+    "intro": "This notice explains what happens to the details you share when you send a property enquiry through this website.",
     "sections": [
       {
         "title": "What we collect",
-        "body": "Your name, the phone number or email address you give us, and your apartment preferences: rent or buy, bedrooms, budget and any building you chose. We also record the area and the page you enquired from."
+        "body": "Your name, the phone number or email address you give us, any additional information you type, and your property preferences: residential or commercial, rent or buy, bedrooms or property type, budget and any building or project you chose. We also record the area and the page you enquired from."
       },
       {
         "title": "How we use it",
-        "body": "We use your details to contact you about your apartment enquiry and help you find a suitable home. Your enquiry is sent by email to our lead inbox, where our agents follow it up."
+        "body": "We use your details to contact you about your property enquiry and help you find a suitable home or space. Your enquiry is sent by email to our lead inbox, where our agents follow it up."
       },
       {
         "title": "Who sees it",
         "body": "Our agents, and the hosting and email providers that run this website and inbox. The form uses Google reCAPTCHA to stop automated submissions, so Google receives information about your visit when you use it. We do not sell your details."
+      },
+      {
+        "title": "Your country code",
+        "body": "To fill in the country code for your phone number, the form asks country.is, a free lookup service, which country your internet connection is in. It receives your IP address for this and returns only a country. You can change the code yourself at any time."
       },
       {
         "title": "Website analytics",
@@ -580,5 +889,15 @@
         "body": "You can ask to see, correct or delete your details, or ask us to stop contacting you, by using the contact details on this website or replying to any message from our agents."
       }
     ]
+  },
+  "offPlan": {
+    "title": "Off-plan developments on Reem Island",
+    "intro": "New projects you can buy before they are finished, usually with a payment plan spread over construction. Prices, payment plans and handover dates are the developers’ published launch figures and change often, so an agent will confirm the current details with you."
+  },
+  "contactPage": {
+    "seoTitle": "Contact Us | Reem Island Apartments, Abu Dhabi",
+    "description": "Contact our Reem Island property agents. Tell us what you want to rent or buy, residential or commercial, and an agent will reply by phone, WhatsApp or email.",
+    "title": "Contact our Reem Island agents",
+    "intro": "Tell us what you are looking for, residential or commercial, to rent or to buy, and an agent will contact you with suitable options."
   }
 }

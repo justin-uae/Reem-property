@@ -4,37 +4,82 @@ import Link from "next/link";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
-import { budgetLabel, validateContact, type FieldErrors, type Intent } from "@/lib/enquiry";
+import { defaultCountry } from "@/lib/countries";
+import {
+  budgetLabel,
+  fullPhone,
+  MESSAGE_MAX,
+  unitLabel,
+  validateContact,
+  type Category,
+  type FieldErrors,
+  type Intent,
+} from "@/lib/enquiry";
 import type { Content } from "@/lib/schema";
-import { ENQUIRY_EVENT } from "./links";
+import { CountryCode, detectCountry, dialFor } from "./CountryCode";
+import { ENQUIRY_EVENT, type Pick } from "./links";
 
 type Step = "preferences" | "contact" | "sent";
 
 const noop = () => () => {};
 const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
 
-export function EnquiryForm({ area, options }: { area: string; options: Content["form"] }) {
+export function EnquiryForm({
+  area,
+  options,
+  preset = null,
+  initialIntent = "rent",
+}: {
+  area: string;
+  options: Content["form"];
+  preset?: Pick | null;
+  initialIntent?: Intent;
+}) {
   const ready = useSyncExternalStore(noop, () => true, () => false);
 
   const [step, setStep] = useState<Step>("preferences");
-  const [intent, setIntent] = useState<Intent>("rent");
-  const [bedrooms, setBedrooms] = useState(options.bedrooms[0]);
-  // Rent and buy budgets are kept apart so switching back does not lose a choice.
-  const [budgets, setBudgets] = useState({ rent: options.rentBudgets[0], buy: options.buyBudgets[0] });
-  const [building, setBuilding] = useState("");
-  const [contact, setContact] = useState({ name: "", phone: "", email: "" });
+  const [category, setCategory] = useState<Category>("residential");
+  const [intent, setIntent] = useState<Intent>(initialIntent);
+  const [units, setUnits] = useState({ residential: options.bedrooms[0], commercial: options.commercialTypes[0] });
+  // Each budget list keeps its own choice, so switching back and forth does not lose one.
+  const [budgets, setBudgets] = useState<Record<string, string>>({
+    "residential-rent": options.rentBudgets[0],
+    "residential-buy": options.buyBudgets[0],
+    "commercial-rent": options.commercialRentBudgets[0],
+    "commercial-buy": options.commercialBuyBudgets[0],
+  });
+  const [pick, setPick] = useState<Pick | null>(preset);
+  const [contact, setContact] = useState({ name: "", phone: "", email: "", message: "" });
+  const [country, setCountry] = useState(defaultCountry);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [problem, setProblem] = useState("");
   const [sending, setSending] = useState(false);
 
   const heading = useRef<HTMLHeadingElement>(null);
   const recaptcha = useRef<ReCAPTCHA>(null);
-  const once = useRef({ started: false, stepOne: false, inFlight: false, focusStep: false });
+  const once = useRef({ started: false, stepOne: false, inFlight: false, focusStep: false, countryChosen: false });
+
+  const key = `${category}-${intent}`;
+  const budgetOptions = {
+    "residential-rent": options.rentBudgets,
+    "residential-buy": options.buyBudgets,
+    "commercial-rent": options.commercialRentBudgets,
+    "commercial-buy": options.commercialBuyBudgets,
+  }[key]!;
+  const unitOptions = category === "residential" ? options.bedrooms : options.commercialTypes;
+  const categoryLabel = category === "residential" ? "Residential" : "Commercial";
+
+  // The dialling code starts as the visitor's own country, unless they have already picked one.
+  useEffect(() => {
+    detectCountry().then((found) => {
+      if (found && !once.current.countryChosen) setCountry(found);
+    });
+  }, []);
 
   useEffect(() => {
     const open = (event: Event) => {
-      const name = (event as CustomEvent<string | null>).detail;
-      if (name) setBuilding(name);
+      const chosen = (event as CustomEvent<Pick | null>).detail;
+      if (chosen) setPick(chosen);
       // After a sent enquiry, any call to action starts a fresh one. Contact details are kept.
       setStep((current) => (current === "sent" ? "preferences" : current));
       window.setTimeout(() => heading.current?.focus({ preventScroll: true }), 0);
@@ -62,7 +107,7 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
   }
 
   function focusFirst(found: FieldErrors) {
-    const first = (["name", "phone", "email"] as const).find((f) => found[f]);
+    const first = (["name", "phone", "email", "message"] as const).find((f) => found[f]);
     if (first) document.getElementById(`enquiry-${first}`)?.focus();
   }
 
@@ -79,7 +124,8 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
     }
     if (once.current.inFlight) return;
 
-    const found = validateContact(contact);
+    const phone = fullPhone(dialFor(country), contact.phone);
+    const found = validateContact({ ...contact, phone });
     setErrors(found);
     setProblem("");
     if (Object.keys(found).length) {
@@ -101,11 +147,17 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
         headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(30_000),
         body: JSON.stringify({
+          category,
           intent,
-          bedrooms,
-          budget: budgets[intent],
-          building,
-          ...contact,
+          unit: units[category],
+          budget: budgets[key],
+          building: pick?.name ?? "",
+          buildingKind: pick?.kind ?? "",
+          name: contact.name,
+          phone,
+          country,
+          email: contact.email,
+          message: contact.message,
           sourcePage: location.pathname + location.search,
           recaptchaToken,
         }),
@@ -132,25 +184,25 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
     }
   }
 
-  const card = "rounded-3xl bg-white p-5 shadow-card sm:p-8";
+  const card = "rounded-3xl bg-card p-5 shadow-card sm:p-8";
 
   if (step === "sent")
     return (
       <div className={card}>
         <svg aria-hidden width="52" height="52" viewBox="0 0 52 52" fill="none" className="mb-5">
           <circle cx="26" cy="26" r="26" className="fill-action" />
-          <path d="m16 27 7 7 13-15" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="m16 27 7 7 13-15" className="stroke-on-action" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <h2 ref={heading} tabIndex={-1} className="title-md">
           Thanks. We’ve received your request.
         </h2>
-        <p className="lead mt-3">One of our agents will contact you to discuss your apartment requirements.</p>
+        <p className="lead mt-3">One of our agents will contact you to discuss your property requirements.</p>
       </div>
     );
 
   return (
     // method="post" keeps details out of the URL if the page is submitted before scripts load.
-    <form method="post" action="/contact.php" noValidate onSubmit={submit} className={card} aria-label="Apartment enquiry">
+    <form method="post" action="/contact.php" noValidate onSubmit={submit} className={`@container ${card}`} aria-label="Property enquiry">
       <ol className="flex items-center gap-2.5 text-[0.9375rem] sm:gap-4 sm:text-base">
         <StepMark number={1} label="Preferences" active={step === "preferences"} done={step === "contact"} />
         <li aria-hidden className={`h-0.5 flex-1 rounded ${step === "contact" ? "bg-action" : "bg-line"}`} />
@@ -167,49 +219,57 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
             <p>
               Area: <strong className="font-semibold text-ink">{area}</strong>
             </p>
-            {building && (
+            {pick && (
               <p className="flex flex-wrap items-center gap-x-4">
                 <span>
-                  Building: <strong className="font-semibold text-ink">{building}</strong>
+                  {pick.kind}: <strong className="font-semibold text-ink">{pick.name}</strong>
                 </span>
-                <button type="button" className="text-link min-h-9" onClick={() => setBuilding("")}>
-                  Remove<span className="sr-only"> {building}</span>
+                <button type="button" className="text-link min-h-9" onClick={() => setPick(null)}>
+                  Remove<span className="sr-only"> {pick.name}</span>
                 </button>
               </p>
             )}
           </div>
-          <fieldset className="mt-5">
-            <legend className="sr-only">Rent or buy</legend>
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-tint p-1">
-              {(["rent", "buy"] as const).map((value) => (
-                <label
-                  key={value}
-                  className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg font-semibold text-ink transition-colors has-checked:bg-action has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-action"
-                >
-                  <input
-                    type="radio"
-                    name="intent"
-                    value={value}
-                    className="sr-only"
-                    checked={intent === value}
-                    onChange={() => {
-                      started(value);
-                      setIntent(value);
-                    }}
-                  />
-                  {value === "rent" ? "Rent" : "Buy"}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
-            <Select label="Bedrooms" id="enquiry-bedrooms" value={bedrooms} options={options.bedrooms} onChange={setBedrooms} />
+          <Switch
+            legend="Property type"
+            name="category"
+            value={category}
+            options={[
+              ["residential", "Residential"],
+              ["commercial", "Commercial"],
+            ]}
+            onChange={(v) => {
+              started();
+              setCategory(v);
+            }}
+          />
+          <Switch
+            legend="Rent or buy"
+            name="intent"
+            value={intent}
+            options={[
+              ["rent", "Rent"],
+              ["buy", "Buy"],
+            ]}
+            onChange={(v) => {
+              started(v);
+              setIntent(v);
+            }}
+          />
+          <div className="mt-5 grid gap-4 @md:grid-cols-2 @md:gap-5">
+            <Select
+              label={unitLabel(category)}
+              id="enquiry-unit"
+              value={units[category]}
+              options={unitOptions}
+              onChange={(value) => setUnits((u) => ({ ...u, [category]: value }))}
+            />
             <Select
               label={budgetLabel(intent)}
               id="enquiry-budget"
-              value={budgets[intent]}
-              options={intent === "rent" ? options.rentBudgets : options.buyBudgets}
-              onChange={(value) => setBudgets((b) => ({ ...b, [intent]: value }))}
+              value={budgets[key]}
+              options={budgetOptions}
+              onChange={(value) => setBudgets((b) => ({ ...b, [key]: value }))}
             />
           </div>
           <button type="submit" disabled={!ready} className="btn btn-primary mt-6 min-h-13 w-full text-lg">
@@ -220,10 +280,13 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
         <>
           <div className="mt-5 flex items-start justify-between gap-4 rounded-xl bg-tint px-4 py-3 leading-snug">
             <p>
-              <strong className="font-semibold text-ink">{intent === "rent" ? "Rent" : "Buy"}</strong> in {area}
-              {building && <>, {building}</>}
+              <strong className="font-semibold text-ink">
+                {categoryLabel}, {intent === "rent" ? "rent" : "buy"}
+              </strong>{" "}
+              in {area}
+              {pick && <>, {pick.name}</>}
               <br />
-              Bedrooms: {bedrooms}. {budgetLabel(intent)}: {budgets[intent]}
+              {unitLabel(category)}: {units[category]}. {budgetLabel(intent)}: {budgets[key]}
             </p>
             <button type="button" className="text-link -my-2 min-h-11 shrink-0" disabled={sending} onClick={() => go("preferences")}>
               Edit<span className="sr-only"> preferences</span>
@@ -248,38 +311,76 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
             <p id="enquiry-method" className="-mb-2 text-[0.9375rem] sm:col-span-2">
               Give us a number, an email address, or both.
             </p>
-            <Field id="enquiry-phone" label="Mobile or WhatsApp" error={errors.phone} hint="enquiry-method">
-              {(a11y) => (
-                <input
-                  {...a11y}
-                  className="control"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  value={contact.phone}
-                  onChange={(e) => setContact({ ...contact, phone: e.target.value })}
-                />
-              )}
-            </Field>
-            <Field id="enquiry-email" label="Email" error={errors.email} hint="enquiry-method">
-              {(a11y) => (
-                <input
-                  {...a11y}
-                  className="control"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  value={contact.email}
-                  onChange={(e) => setContact({ ...contact, email: e.target.value })}
-                />
-              )}
-            </Field>
+            <div className="sm:col-span-2">
+              <Field id="enquiry-phone" label="Mobile or WhatsApp" error={errors.phone} hint="enquiry-method">
+                {(a11y) => (
+                  <div className="flex">
+                    <CountryCode
+                      value={country}
+                      invalid={Boolean(errors.phone)}
+                      onChange={(iso) => {
+                        once.current.countryChosen = true;
+                        setCountry(iso);
+                      }}
+                    />
+                    <input
+                      {...a11y}
+                      className="control min-w-0 flex-1 rounded-l-none"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel-national"
+                      inputMode="tel"
+                      placeholder="50 123 4567"
+                      value={contact.phone}
+                      onChange={(e) => setContact({ ...contact, phone: e.target.value })}
+                    />
+                  </div>
+                )}
+              </Field>
+            </div>
+            <div className="sm:col-span-2">
+              <Field id="enquiry-email" label="Email" error={errors.email} hint="enquiry-method">
+                {(a11y) => (
+                  <input
+                    {...a11y}
+                    className="control"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={contact.email}
+                    onChange={(e) => setContact({ ...contact, email: e.target.value })}
+                  />
+                )}
+              </Field>
+            </div>
+            <div className="sm:col-span-2">
+              <Field id="enquiry-message" label="Additional information" optional error={errors.message} hint="enquiry-message-hint">
+                {(a11y) => (
+                  <textarea
+                    {...a11y}
+                    className="control min-h-28 resize-y"
+                    name="message"
+                    rows={3}
+                    maxLength={MESSAGE_MAX}
+                    value={contact.message}
+                    onChange={(e) => setContact({ ...contact, message: e.target.value })}
+                  />
+                )}
+              </Field>
+              <p id="enquiry-message-hint" className="mt-1.5 flex justify-between gap-4 text-sm">
+                <span>Move-in date, view, floor, parking or anything else that matters to you.</span>
+                <span className="shrink-0 tabular-nums" aria-hidden>
+                  {contact.message.length}/{MESSAGE_MAX}
+                </span>
+              </p>
+            </div>
           </div>
           {siteKey && (
             <div className="mt-5 min-h-[78px]">
               <ReCAPTCHA
                 ref={recaptcha}
                 sitekey={siteKey}
+                theme={document.documentElement.dataset.theme === "dark" ? "dark" : "light"}
                 size={window.matchMedia("(max-width: 383px)").matches ? "compact" : "normal"}
                 onChange={() => setProblem("")}
               />
@@ -289,14 +390,14 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
             {problem && <p className="mt-4 rounded-xl border border-danger px-4 py-3 text-danger">{problem}</p>}
           </div>
           <button type="submit" disabled={sending} className="btn btn-primary mt-6 min-h-13 w-full text-lg">
-            {sending ? "Sending your request…" : problem ? "Try again" : "Request Apartment Options"}
+            {sending ? "Sending your request…" : problem ? "Try again" : "Request Property Options"}
           </button>
         </>
       )}
 
       <p className="mt-4 text-sm">
         An agent will contact you about your request. Read our{" "}
-        <Link href="/privacy" target="_blank" prefetch={false} className="text-link">
+        <Link href="/privacy/" target="_blank" prefetch={false} className="text-link">
           privacy notice<span className="sr-only"> (opens in a new tab)</span>
         </Link>
         .
@@ -308,12 +409,44 @@ export function EnquiryForm({ area, options }: { area: string; options: Content[
   );
 }
 
+function Switch<T extends string>(props: {
+  legend: string;
+  name: string;
+  value: T;
+  options: [T, string][];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <fieldset className="mt-5">
+      <legend className="sr-only">{props.legend}</legend>
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-tint p-1">
+        {props.options.map(([value, label]) => (
+          <label
+            key={value}
+            className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg font-semibold text-ink transition-colors has-checked:bg-action has-checked:text-on-action has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-action"
+          >
+            <input
+              type="radio"
+              name={props.name}
+              value={value}
+              className="sr-only"
+              checked={props.value === value}
+              onChange={() => props.onChange(value)}
+            />
+            {label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 function StepMark({ number, label, active, done }: { number: number; label: string; active: boolean; done: boolean }) {
   return (
     <li aria-current={active ? "step" : undefined} className={`flex items-center gap-2.5 ${active || done ? "font-semibold text-ink" : ""}`}>
       <span
         aria-hidden
-        className={`grid size-8 shrink-0 place-items-center rounded-full text-[0.9375rem] font-semibold ${active || done ? "bg-action text-white" : "bg-tint text-ink"}`}
+        className={`grid size-8 shrink-0 place-items-center rounded-full text-[0.9375rem] font-semibold ${active || done ? "bg-action text-on-action" : "bg-tint text-ink"}`}
       >
         {done ? "✓" : number}
       </span>
@@ -341,6 +474,7 @@ function Select(props: { label: string; id: string; value: string; options: stri
 function Field(props: {
   id: string;
   label: string;
+  optional?: boolean;
   error?: string;
   hint?: string;
   children: (a11y: { id: string; "aria-invalid": boolean; "aria-describedby": string | undefined }) => ReactNode;
@@ -349,8 +483,9 @@ function Field(props: {
   const describedBy = [props.error && errorId, props.hint].filter(Boolean).join(" ") || undefined;
   return (
     <div>
-      <label htmlFor={props.id} className="mb-1.5 block font-semibold text-ink">
+      <label id={`${props.id}-label`} htmlFor={props.id} className="mb-1.5 block font-semibold text-ink">
         {props.label}
+        {props.optional && <span className="font-normal text-body"> (optional)</span>}
       </label>
       {props.children({ id: props.id, "aria-invalid": Boolean(props.error), "aria-describedby": describedBy })}
       {props.error && (

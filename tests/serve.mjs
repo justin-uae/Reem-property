@@ -2,16 +2,16 @@
 import { execSync, spawn } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-execSync("node scripts/make-images.mjs && npx next build", { stdio: "inherit" });
+execSync("node scripts/make-images.mjs && npx next build && node scripts/fix-segment-files.mjs", { stdio: "inherit" });
 
 const file = ".next-test/contact.php";
 writeFileSync(
   file,
   readFileSync(file, "utf8")
     // Google's public test secret: accepts every token.
-    .replace("YOUR_RECAPTCHA_SECRET_KEY", "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe")
-    .replace("YOUR_LEAD_INBOX", "leads@example.test")
-    .replace("YOUR_DOMAIN", "example.test"),
+    .replace(/define\('RECAPTCHA_SECRET_KEY', '[^']*'\)/, "define('RECAPTCHA_SECRET_KEY', '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe')")
+    .replace(/define\('RECIPIENT_EMAIL', '[^']*'\)/, "define('RECIPIENT_EMAIL', 'leads@example.test')")
+    .replace(/define\('SITE_DOMAIN', '[^']*'\)/, "define('SITE_DOMAIN', 'example.test')"),
 );
 
 const php = process.env.PHP_BIN ?? (process.platform === "win32" ? "C:/php/php.exe" : "php");

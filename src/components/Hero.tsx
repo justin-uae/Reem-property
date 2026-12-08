@@ -18,22 +18,22 @@ export function Hero({ content }: { content: Content }) {
           </div>
         </div>
         <div className="relative h-64 bg-line sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[55%] lg:[clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]">
-          <Photo image={hero.image} preload sizes="(min-width: 1024px) 60vw, 100vw" className="object-[82%_50%]" />
+          <Photo image={hero.image} preload sizes="(min-width: 1024px) 60vw, 100vw" className="object-[66%_50%]" />
         </div>
       </section>
       <nav aria-label="Explore the area" className="wrap">
-        <ul className="grid gap-4 pt-4 md:grid-cols-2 lg:gap-6 lg:pt-6">
+        <ul className="grid gap-4 pt-4 md:grid-cols-3 lg:gap-6 lg:pt-6">
           {hero.teasers.map((t) => (
             <li key={t.href}>
               <a href={t.href} className="group block overflow-hidden rounded-3xl bg-tint">
-                <span className="relative block aspect-[16/9] overflow-hidden bg-line md:aspect-[2/1]">
+                <span className="relative block aspect-[16/9] overflow-hidden bg-line md:aspect-[3/2]">
                   <Photo
                     image={t.image}
-                    sizes="(min-width: 768px) 46vw, 92vw"
+                    sizes="(min-width: 768px) 31vw, 92vw"
                     className="transition-transform duration-700 motion-safe:group-hover:scale-105"
                   />
                 </span>
-                <span className="block px-6 py-5 sm:px-8 sm:py-6">
+                <span className="block px-6 py-5 sm:py-6">
                   <span className="flex items-center gap-3 font-display text-[1.75rem] leading-tight text-ink">
                     {t.title}
                     <Arrow />

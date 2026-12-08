@@ -23,6 +23,8 @@ test.afterAll(() => new Promise<void>((resolve) => void server.close(resolve)));
 test.beforeEach(async ({ page }) => {
   inbox = [];
   rejectMail = false;
+  // The IP country lookup that sets the default dialling code.
+  await page.route("https://api.country.is/", (route) => route.fulfill({ contentType: "application/json", body: '{"ip":"192.0.2.1","country":"AE"}' }));
   // Stands in for Google's tick box. contact.php still checks the token with Google.
   await page.route(/google\.com\/recaptcha|recaptcha\.net/, (route) =>
     route.fulfill({
@@ -35,7 +37,8 @@ test.beforeEach(async ({ page }) => {
 
 const events = (page: Page) =>
   page.evaluate(() => (window.dataLayer ?? []).map((e) => (e as { event: string }).event));
-const submitButton = (page: Page) => page.getByRole("button", { name: "Request Apartment Options" });
+const phoneField = (page: Page) => page.getByRole("textbox", { name: "Mobile or WhatsApp" });
+const submitButton = (page: Page) => page.getByRole("button", { name: "Request Property Options" });
 
 test("rent enquiry reaches the inbox with every field, once", async ({ page }) => {
   await page.goto("/?utm_source=test");
@@ -44,21 +47,23 @@ test("rent enquiry reaches the inbox with every field, once", async ({ page }) =
   await page.getByLabel("Annual rent (AED)").selectOption("90,000 to 130,000");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel("Name").fill("Test Renter");
-  await page.getByLabel("Mobile or WhatsApp").fill("+971 50 000 0001");
+  await phoneField(page).fill("050 000 0001");
   await submitButton(page).dblclick();
 
   await expect(page.getByRole("heading", { name: "Thanks. We’ve received your request." })).toBeFocused();
-  await expect(page.getByText("One of our agents will contact you to discuss your apartment requirements.")).toBeVisible();
+  await expect(page.getByText("One of our agents will contact you to discuss your property requirements.")).toBeVisible();
 
   expect(inbox).toHaveLength(1);
   const text = (inbox[0].text ?? "").replace(/\s+/g, " ");
   for (const line of [
+    "Residential / Commercial: Residential",
     "Rent / Buy: Rent",
     "Area: Reem Island, Abu Dhabi",
     "Bedrooms: 2 bedrooms",
     "Annual rent (AED): 90,000 to 130,000",
     "Name: Test Renter",
-    "Mobile / WhatsApp: +971 50 000 0001",
+    "Mobile / WhatsApp: +971 50 000 0001 (AE)",
+    "Additional information: None",
     "Source page: https://example.test/?utm_source=test",
   ])
     expect(text).toContain(line);
@@ -73,8 +78,9 @@ test("rent enquiry reaches the inbox with every field, once", async ({ page }) =
 
 test("buy enquiry: budget label, building prefill, editing keeps contact details", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Enquire about Sky Tower" }).click();
-  await expect(page.getByText("Building: Sky Tower")).toBeInViewport();
+  await page.locator("#buildings").getByRole("link", { name: "Sky Tower", exact: true }).click();
+  await expect(page).toHaveURL(/\/towers\/sky-tower\/$/);
+  await expect(page.getByText("Building: Sky Tower")).toBeVisible();
   await page.getByText("Buy", { exact: true }).click();
   await expect(page.getByLabel("Annual rent (AED)")).toHaveCount(0);
   await page.getByLabel("Purchase budget (AED)").selectOption("1.2 to 2 million");
@@ -90,7 +96,7 @@ test("buy enquiry: budget label, building prefill, editing keeps contact details
   await submitButton(page).click();
 
   await expect(page.getByRole("heading", { name: /Thanks/ })).toBeVisible();
-  expect(inbox[0].subject).toContain("Buy enquiry: Reem Island, Abu Dhabi, Sky Tower");
+  expect(inbox[0].subject).toContain("Residential buy enquiry: Reem Island, Abu Dhabi, Sky Tower");
   const text = (inbox[0].text ?? "").replace(/\s+/g, " ");
   expect(text).toContain("Building: Sky Tower");
   expect(text).toContain("Purchase budget (AED): 1.2 to 2 million");
@@ -149,7 +155,7 @@ test("no request is sent until the reCAPTCHA is ticked", async ({ page }) => {
 });
 
 test("contact.php checks every request itself", async ({ request }) => {
-  const data = { intent: "rent", bedrooms: "Any", budget: "Any", name: "Api", email: "api@example.test", sourcePage: "https://evil.test/x", recaptchaToken: "t" };
+  const data = { category: "residential", intent: "rent", unit: "Any", budget: "Any", name: "Api", email: "api@example.test", sourcePage: "https://evil.test/x", recaptchaToken: "t" };
   const post = async (changes: object) => (await request.post("/contact.php", { data: { ...data, ...changes } })).status();
   expect((await request.get("/contact.php")).status()).toBe(405);
   expect((await request.post("/contact.php", { data: "null", headers: { "content-type": "application/json" } })).status()).toBe(400);
@@ -157,14 +163,17 @@ test("contact.php checks every request itself", async ({ request }) => {
   expect(await post({ email: "" })).toBe(422);
   expect(await post({ email: "a@b.test\r\nBcc: x@evil.test" })).toBe(422);
   expect(await post({ intent: "steal" })).toBe(422);
+  expect(await post({ category: "industrial" })).toBe(422);
+  expect(await post({ message: "x".repeat(1001) })).toBe(422);
   expect(await post({ name: ["x"] })).toBe(422);
   expect(inbox).toHaveLength(0);
 
-  expect(await post({ name: "<b>Zoë</b>", building: "Sky\r\nBcc: x@evil.test" })).toBe(200);
+  expect(await post({ name: "<b>Zoë</b>", building: "Sky\r\nBcc: x@evil.test", message: "Line one\r\n<i>Line two</i>" })).toBe(200);
   expect(inbox).toHaveLength(1);
   expect(inbox[0].headers.has("bcc")).toBe(false);
   expect(inbox[0].html).toContain("&lt;b&gt;Zoë&lt;/b&gt;");
   expect(inbox[0].text).toContain("https://example.test/x");
+  expect(inbox[0].html).toContain("Line one<br />\n&lt;i&gt;Line two&lt;/i&gt;");
 });
 
 for (const width of [320, 390, 768, 1024, 1440])
@@ -173,7 +182,7 @@ for (const width of [320, 390, 768, 1024, 1440])
     await page.goto("/");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (width < 1024) {
-      const form = await page.getByRole("form", { name: "Apartment enquiry" }).boundingBox();
+      const form = await page.getByRole("form", { name: "Property enquiry" }).boundingBox();
       const photo = await page.locator("main > section > div").nth(1).boundingBox();
       expect(form!.y).toBeLessThan(photo!.y);
     }
@@ -188,4 +197,226 @@ test("search basics and section links", async ({ page, request }) => {
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/privacy");
   await page.goto("/privacy");
   await expect(page).toHaveTitle(/Privacy/);
+});
+
+test("every area guide is indexable, linked and in the sitemap", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const guides = [...sitemap.matchAll(/<loc>[^<]*(\/guides\/[^<]+\/)<\/loc>/g)].map((m) => m[1]);
+  expect(guides.length).toBeGreaterThanOrEqual(30);
+  expect(sitemap).toContain("/guides/</loc>");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toMatch(/Allow: \//);
+  expect(robots).toMatch(/Sitemap: \S+\/sitemap\.xml/);
+
+  await page.goto("/guides/");
+  const listed = await page.locator('main a[href^="/guides/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(new Set(listed)).toEqual(new Set(guides));
+
+  const titles = new Set<string>();
+  const internal = new Set<string>();
+  for (const path of guides) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    const title = await page.title();
+    expect(title.length, path).toBeLessThanOrEqual(60);
+    expect(titles.has(title), `duplicate title ${title}`).toBe(false);
+    titles.add(title);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{80,160}/);
+    await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", new RegExp(`${path}$`));
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/images\/og\/.+\.jpg$/);
+    const img = page.locator("article img").first();
+    await expect(img).toHaveAttribute("alt", /.{10,}/);
+    expect(await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), path).toBe(true);
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+    expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(["Article", "BreadcrumbList", "FAQPage"]);
+    for (const href of await page.locator('a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))
+      internal.add(href.split("#")[0]);
+  }
+  for (const href of internal) expect((await request.get(href)).status(), href).toBe(200);
+  for (const file of guides.map((g) => `/images/og/${g.split("/")[2]}.jpg`)) expect((await request.get(file)).status(), file).toBe(200);
+});
+
+test("a guide page fits a small phone and links to the enquiry form", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/guides/reem-island-vs-saadiyat-island/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole("link", { name: "Start your enquiry" }).click();
+  await expect(page.getByRole("form", { name: "Property enquiry" })).toBeInViewport();
+});
+
+test("commercial enquiry with a chosen country code and additional information", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Commercial", { exact: true }).click();
+  await expect(page.getByLabel("Bedrooms")).toHaveCount(0);
+  await page.getByLabel("Property type").selectOption("Office");
+  await page.getByLabel("Annual rent (AED)").selectOption("100,000 to 250,000");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("Name").fill("Test Office");
+
+  // The country list opens from the code button, can be searched and is used with the keyboard.
+  await page.getByRole("button", { name: /United Arab Emirates \+971/ }).click();
+  await page.getByRole("combobox", { name: "Search countries" }).fill("united king");
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: /United Kingdom \+44/ })).toBeFocused();
+  await phoneField(page).fill("7700 900123");
+  await page.getByLabel("Additional information").fill("Fitted office\nNear the bridge");
+  await submitButton(page).click();
+
+  await expect(page.getByRole("heading", { name: /Thanks/ })).toBeVisible();
+  expect(inbox[0].subject).toContain("Commercial rent enquiry");
+  const text = (inbox[0].text ?? "").replace(/\s+/g, " ");
+  for (const line of [
+    "Residential / Commercial: Commercial",
+    "Property type: Office",
+    "Annual rent (AED): 100,000 to 250,000",
+    "Mobile / WhatsApp: +44 7700 900123 (GB)",
+    "Additional information: Fitted office Near the bridge",
+  ])
+    expect(text).toContain(line);
+  expect(inbox[0].html).toContain("Fitted office<br />");
+});
+
+test("the country code starts as the visitor's country and switching Residential keeps choices", async ({ page }) => {
+  await page.route("https://api.country.is/", (route) => route.fulfill({ contentType: "application/json", body: '{"country":"IN"}' }));
+  await page.goto("/");
+  await page.getByLabel("Bedrooms").selectOption("3 bedrooms");
+  await page.getByText("Commercial", { exact: true }).click();
+  await page.getByText("Residential", { exact: true }).click();
+  await expect(page.getByLabel("Bedrooms")).toHaveValue("3 bedrooms");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("button", { name: /India \+91/ })).toBeVisible();
+});
+
+
+
+test("the contact page has the form and is linked from every page", async ({ page, request }) => {
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/contact/</loc>");
+  for (const path of ["/", "/guides/", "/off-plan/sunstone/"]) {
+    await page.goto(path);
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact/");
+  }
+  await page.goto("/contact/");
+  await expect(page).toHaveTitle(/Contact/);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.getByRole("form", { name: "Property enquiry" })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 700 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("dark mode follows the system, and the switch is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("button", { name: "Dark mode" })).toHaveAttribute("aria-pressed", "false");
+  await page.goto("/contact/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(255, 255, 255)");
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe("rgb(255, 255, 255)");
+});
+
+/** Title, single h1, description, canonical, share image and structured data for each page in a listing. */
+async function checkPages(page: Page, request: import("@playwright/test").APIRequestContext, paths: string[], types: string[]) {
+  const titles = new Set<string>();
+  for (const path of paths) {
+    expect((await page.goto(path))?.status(), path).toBe(200);
+    const title = await page.title();
+    expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(60);
+    expect(titles.has(title), `duplicate title ${title}`).toBe(false);
+    titles.add(title);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^.{80,160}$/);
+    await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", new RegExp(`${path}$`));
+    const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect((await request.get(new URL(og!).pathname)).status(), og!).toBe(200);
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+    expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(types);
+  }
+}
+
+test("towers: home page preview, a listing of every tower and a page for each", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>[^<]*(\/towers\/[^<]+\/)<\/loc>/g)].map((m) => m[1]);
+  expect(paths.length).toBeGreaterThanOrEqual(30);
+  expect(sitemap).toContain("/towers/</loc>");
+
+  await page.goto("/");
+  await expect(page.locator("#buildings li")).toHaveCount(9);
+  await page.getByRole("link", { name: `View all ${paths.length} Reem Island towers` }).click();
+  await expect(page).toHaveURL(/\/towers\/$/);
+  await expect(page.locator("h1")).toHaveText("Residential towers on Reem Island");
+  const listed = await page.locator('main li a[href^="/towers/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(new Set(listed)).toEqual(new Set(paths));
+  // One h2 per district, and no two towers share a photograph.
+  expect(await page.locator("main h2").count()).toBeGreaterThanOrEqual(4);
+  const srcs = await page.locator("main li img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")));
+  expect(new Set(srcs).size).toBe(srcs.length);
+
+  await checkPages(page, request, paths, ["ApartmentComplex", "BreadcrumbList", "FAQPage"]);
+});
+
+test("off-plan: home page preview, a listing of every project and enquiries name the project", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>[^<]*(\/off-plan\/[^<]+\/)<\/loc>/g)].map((m) => m[1]);
+  expect(paths.length).toBeGreaterThanOrEqual(10);
+
+  await page.goto("/");
+  await expect(page.locator('#off-plan a[href^="/off-plan/"][href$="/"]:not([href="/off-plan/"])')).toHaveCount(6);
+  await page.getByRole("link", { name: `View all ${paths.length} off-plan projects` }).click();
+  await expect(page).toHaveURL(/\/off-plan\/$/);
+  const listed = await page.locator('main li a[href^="/off-plan/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(new Set(listed)).toEqual(new Set(paths));
+
+  await checkPages(page, request, paths, ["ApartmentComplex", "BreadcrumbList", "FAQPage"]);
+  await checkPages(page, request, ["/off-plan/"], ["CollectionPage", "BreadcrumbList", "FAQPage"]);
+
+  await page.goto("/off-plan/rivage/");
+  await expect(page.getByText("Project: Rivage")).toBeVisible();
+  await expect(page.getByLabel("Purchase budget (AED)")).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("Name").fill("Test Investor");
+  await page.getByLabel("Email").fill("investor@example.test");
+  await submitButton(page).click();
+  await expect(page.getByRole("heading", { name: /Thanks/ })).toBeVisible();
+  const text = (inbox[0].text ?? "").replace(/\s+/g, " ");
+  expect(text).toContain("Project: Rivage");
+  expect(text).toContain("Rent / Buy: Buy");
+  expect(text).toContain("Source page: https://example.test/off-plan/rivage/");
+});
+
+test("main pages: keyword titles, one h1, linked from the menu and footer", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Reem Island Apartments for Rent or Buy in Al Reem, Abu Dhabi");
+  await expect(page.locator("h1")).toHaveCount(1);
+  expect(await page.content()).not.toMatch(/agent-led/i);
+  const menu = await page.getByRole("navigation", { name: "Main" }).getByRole("link").evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href")]));
+  expect(menu).toEqual([
+    ["Towers", "/towers/"],
+    ["Off-plan", "/off-plan/"],
+    ["Area Guide", "/area-guide/"],
+    ["Abu Dhabi Guides", "/guides/"],
+    ["Contact", "/contact/"],
+  ]);
+  await expect(page.locator("footer").getByRole("link", { name: "contact@reemislandapartments.com" })).toHaveAttribute("href", "mailto:contact@reemislandapartments.com");
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+  expect(ld["@graph"][1].email).toBe("contact@reemislandapartments.com");
+
+  await checkPages(page, request, ["/towers/"], ["CollectionPage", "BreadcrumbList"]);
+  await checkPages(page, request, ["/area-guide/"], ["WebPage", "BreadcrumbList"]);
+  await expect(page.locator("main h2").first()).toBeVisible();
+  for (const id of ["parks", "schools", "transport"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+
+  // Every internal link on the main pages works.
+  const internal = new Set<string>();
+  for (const path of ["/", "/towers/", "/off-plan/", "/area-guide/", "/contact/", "/towers/sky-tower/"]) {
+    await page.goto(path);
+    for (const href of await page.locator('a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) internal.add(href.split("#")[0]);
+  }
+  for (const href of internal) expect((await request.get(href)).status(), href).toBe(200);
 });

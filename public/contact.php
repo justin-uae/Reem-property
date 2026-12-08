@@ -1,5 +1,5 @@
 <?php
-// contact.php - Apartment enquiry handler with reCAPTCHA v2
+// contact.php - Property enquiry handler with reCAPTCHA v2
 
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
@@ -9,9 +9,9 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 // Configuration: fill in before uploading.
-define('RECAPTCHA_SECRET_KEY', 'YOUR_RECAPTCHA_SECRET_KEY');
-define('RECIPIENT_EMAIL', 'YOUR_LEAD_INBOX');
-define('SITE_DOMAIN', 'YOUR_DOMAIN'); // without https://, e.g. example.com
+define('RECAPTCHA_SECRET_KEY', '6Lf6BT8uAAAAAIzEfohbXzMhj3VX4QOnLGyzrVTE');
+define('RECIPIENT_EMAIL', 'contact@reemislandapartments.com');
+define('SITE_DOMAIN', 'reemislandapartments.com'); // without https://, e.g. example.com
 define('SITE_NAME', 'Reem Island Apartments');
 define('SITE_AREA', 'Reem Island, Abu Dhabi');
 
@@ -49,18 +49,31 @@ function field(array $data, string $key, int $max): string
     return preg_match('/^.{0,' . $max . '}/u', $value, $match) ? $match[0] : '';
 }
 
+// Several lines of text: line breaks are kept, other control characters removed, cut to a maximum length.
+function textBlock(array $data, string $key, int $max): string
+{
+    $value = isset($data[$key]) && is_string($data[$key]) ? $data[$key] : '';
+    $value = str_replace(["\r\n", "\r"], "\n", $value);
+    $value = trim((string) preg_replace('/[^\P{Cc}\n]+/u', ' ', $value));
+    return preg_match('/^.{0,' . $max . '}/su', $value, $match) ? $match[0] : '';
+}
+
+$category = field($data, 'category', 20);
 $intent = field($data, 'intent', 10);
-$bedrooms = field($data, 'bedrooms', 60);
+$unit = field($data, 'unit', 60);
 $budget = field($data, 'budget', 60);
 $building = field($data, 'building', 100);
+$buildingKind = field($data, 'buildingKind', 20) === 'Project' ? 'Project' : 'Building';
+$country = field($data, 'country', 2);
+$message = textBlock($data, 'message', 1001);
 $name = field($data, 'name', 101);
 $phone = field($data, 'phone', 40);
 $email = field($data, 'email', 255);
 $source = field($data, 'sourcePage', 500);
 $recaptchaToken = field($data, 'recaptchaToken', 8000);
 
-if (($intent !== 'rent' && $intent !== 'buy') || $bedrooms === '' || $budget === '') {
-    respond(422, false, 'Check your apartment preferences and try again.');
+if (($category !== 'residential' && $category !== 'commercial') || ($intent !== 'rent' && $intent !== 'buy') || $unit === '' || $budget === '') {
+    respond(422, false, 'Check your property preferences and try again.');
 }
 
 // Validate contact details: a name, and a phone number or an email address.
@@ -75,7 +88,10 @@ if ($phone === '' && $email === '') {
 }
 $digits = strlen((string) preg_replace('/\D/', '', $phone));
 if ($phone !== '' && (!preg_match('/^\+?[\d\s().-]+$/', $phone) || $digits < 7 || $digits > 15)) {
-    $errors['phone'] = 'Enter a valid phone number, such as +971 50 123 4567.';
+    $errors['phone'] = 'Enter a valid phone number, such as 50 123 4567.';
+}
+if (preg_match('/^.{1001}/su', $message)) {
+    $errors['message'] = 'Use 1000 characters or fewer.';
 }
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors['email'] = 'Enter a valid email address, such as name@example.com.';
@@ -112,19 +128,22 @@ if (!is_array($recaptcha) || ($recaptcha['success'] ?? false) !== true) {
 
 // Prepare email
 $intentLabel = $intent === 'rent' ? 'Rent' : 'Buy';
+$categoryLabel = $category === 'residential' ? 'Residential' : 'Commercial';
 $path = parse_url($source, PHP_URL_PATH);
 $query = parse_url($source, PHP_URL_QUERY);
 $sourcePage = 'https://' . SITE_DOMAIN . (is_string($path) ? $path : '/') . (is_string($query) ? '?' . $query : '');
 
 $rows = [
+    'Residential / Commercial' => $categoryLabel,
     'Rent / Buy' => $intentLabel,
     'Area' => SITE_AREA,
-    'Building' => $building !== '' ? $building : 'No preference',
-    'Bedrooms' => $bedrooms,
+    $buildingKind => $building !== '' ? $building : 'No preference',
+    $category === 'residential' ? 'Bedrooms' : 'Property type' => $unit,
     $intent === 'rent' ? 'Annual rent (AED)' : 'Purchase budget (AED)' => $budget,
     'Name' => $name,
-    'Mobile / WhatsApp' => $phone !== '' ? $phone : 'Not given',
+    'Mobile / WhatsApp' => $phone !== '' ? $phone . (preg_match('/^[A-Z]{2}$/', $country) ? ' (' . $country . ')' : '') : 'Not given',
     'Email' => $email !== '' ? $email : 'Not given',
+    'Additional information' => $message !== '' ? $message : 'None',
     'Source page' => $sourcePage,
     'Received' => gmdate('j F Y, H:i') . ' UTC',
 ];
@@ -133,19 +152,19 @@ $rowsHtml = '';
 foreach ($rows as $label => $value) {
     $rowsHtml .= "<tr>\r\n"
         . '<td style="padding:12px 0;border-bottom:1px solid #e3e8f3;color:#5a6585;width:38%;vertical-align:top">' . htmlspecialchars($label) . ":</td>\r\n"
-        . '<td style="padding:12px 0;border-bottom:1px solid #e3e8f3;color:#0c1a4b;font-weight:600;word-break:break-word">' . htmlspecialchars($value) . "</td>\r\n"
+        . '<td style="padding:12px 0;border-bottom:1px solid #e3e8f3;color:#0c1a4b;font-weight:600;word-break:break-word">' . nl2br(htmlspecialchars($value)) . "</td>\r\n"
         . "</tr>\r\n";
 }
 
 $emailBody = "<!DOCTYPE html>\r\n<html>\r\n<head><meta charset=\"UTF-8\"></head>\r\n"
     . "<body style=\"margin:0;padding:20px;background:#eef3fb;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.5\">\r\n"
     . "<div style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden\">\r\n"
-    . "<div style=\"background:#0b3fd1;color:#ffffff;padding:24px 30px;font-size:21px;font-weight:bold\">New apartment enquiry</div>\r\n"
+    . "<div style=\"background:#0b3fd1;color:#ffffff;padding:24px 30px;font-size:21px;font-weight:bold\">New property enquiry</div>\r\n"
     . "<div style=\"padding:14px 30px 26px\">\r\n<table style=\"width:100%;border-collapse:collapse\">\r\n" . $rowsHtml . "</table>\r\n</div>\r\n"
     . "<div style=\"background:#0c1a4b;color:#ffffff;padding:16px 30px;font-size:13px\">" . htmlspecialchars(SITE_NAME) . "<br>\r\nSent from the enquiry form on " . htmlspecialchars(SITE_DOMAIN) . "</div>\r\n"
     . "</div>\r\n</body>\r\n</html>\r\n";
 
-$subject = $intentLabel . ' enquiry: ' . SITE_AREA . ($building !== '' ? ', ' . $building : '');
+$subject = $categoryLabel . ' ' . strtolower($intentLabel) . ' enquiry: ' . SITE_AREA . ($building !== '' ? ', ' . $building : '');
 $subject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 
 $headers = "MIME-Version: 1.0\r\n";

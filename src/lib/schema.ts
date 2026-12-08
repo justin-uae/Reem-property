@@ -17,11 +17,12 @@ const image = z.object({
 const building = z.object({
   name: z.string().trim().min(1, "Required").max(100),
   image,
+  district: z.string().trim().min(1).max(40),
   location: text,
-  homes: text,
-  facilities: z.array(z.string().trim().min(1).max(40)).min(1),
-  parking: text,
-  nearby: text,
+  homes: optionalText.optional(),
+  facilities: z.array(z.string().trim().min(1).max(40)).optional(),
+  parking: optionalText.optional(),
+  nearby: optionalText.optional(),
 });
 
 const guideItem = z.object({
@@ -59,15 +60,20 @@ export const contentSchema = z
       intro: text,
       image,
       teasers: z.array(
-        z.object({ title: text, text, href: z.string().regex(/^#[a-z-]+$/), image: image.extend({ alt: z.literal("") }) }),
+        z.object({ title: text, text, href: z.string().regex(/^\/[a-z-]*\/?$/,"Use a page on this site, e.g. /towers/"), image: image.extend({ alt: z.literal("") }) }),
       ),
     }),
     form: z.object({
       bedrooms: z.array(z.string().trim().min(1).max(60)).min(1),
       rentBudgets: z.array(z.string().trim().min(1).max(60)).min(1),
       buyBudgets: z.array(z.string().trim().min(1).max(60)).min(1),
+      commercialTypes: z.array(z.string().trim().min(1).max(60)).min(1),
+      commercialRentBudgets: z.array(z.string().trim().min(1).max(60)).min(1),
+      commercialBuyBudgets: z.array(z.string().trim().min(1).max(60)).min(1),
     }),
     buildings: z.object({ title: text, intro: text, items: z.array(building).min(1) }),
+    offPlan: z.object({ title: text, intro: text }),
+    contactPage: z.object({ seoTitle: text, description: text, title: text, intro: text }),
     guide: z.object({ title: text, intro: text, sections: z.array(guideSection).min(1) }),
     transport: z.object({
       title: text,
