@@ -93,6 +93,12 @@ Kept here for fact approval. Not shown on the site.
 - [ ] The default country code comes from country.is, a free service that receives the visitor's IP address. The privacy notice says so. Remove it from `src/components/CountryCode.tsx` if not wanted
 - [ ] Send a commercial enquiry with additional information from the live site and check the email
 
+## Landlords page (`/landlords/`)
+
+- [ ] Register a property from the live site, once to rent out and once to sell, and check both emails arrive with the subject "Landlord: ..."
+- [ ] Approve the page text, especially the services, the documents list and the FAQ answers. It says registering is free and that fees are agreed in writing before marketing starts
+- [ ] Confirm the process steps match how your agents work (valuation visit, Madhmoun listing verification, Tawtheeq registration, transfer through the Abu Dhabi real estate authorities)
+
 ## Tests to repeat on the live site
 
 - [ ] Rent and Buy enquiries arrive with area, building, budget, contact details and source page

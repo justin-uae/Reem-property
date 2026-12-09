@@ -857,16 +857,16 @@
     "button": "Start your enquiry"
   },
   "privacy": {
-    "updatedOn": "4 December 2026",
+    "updatedOn": "9 December 2026",
     "intro": "This notice explains what happens to the details you share when you send a property enquiry through this website.",
     "sections": [
       {
         "title": "What we collect",
-        "body": "Your name, the phone number or email address you give us, any additional information you type, and your property preferences: residential or commercial, rent or buy, bedrooms or property type, budget and any building or project you chose. We also record the area and the page you enquired from."
+        "body": "Your name, the phone number or email address you give us, any additional information you type, and your property preferences: residential or commercial, rent or buy, bedrooms or property type, budget and any building or project you chose. We also record the area and the page you enquired from. If you register a property to rent out or sell, we also collect the building, property type, size, status, furnishing, your expected rent or price, and whether you are the owner or acting for them."
       },
       {
         "title": "How we use it",
-        "body": "We use your details to contact you about your property enquiry and help you find a suitable home or space. Your enquiry is sent by email to our lead inbox, where our agents follow it up."
+        "body": "We use your details to contact you about your property enquiry and help you find a suitable home or space, or to help you rent out or sell your property. Your enquiry is sent by email to our lead inbox, where our agents follow it up."
       },
       {
         "title": "Who sees it",
@@ -899,5 +899,118 @@
     "description": "Contact our Reem Island property agents. Tell us what you want to rent or buy, residential or commercial, and an agent will reply by phone, WhatsApp or email.",
     "title": "Contact our Reem Island agents",
     "intro": "Tell us what you are looking for, residential or commercial, to rent or to buy, and an agent will contact you with suitable options."
+  },
+  "landlords": {
+    "seoTitle": "Rent Out or Sell Your Reem Island Apartment | Landlords",
+    "description": "Own an apartment or office on Reem Island? Register your property and our agents will help you rent it out or sell it, from valuation to the final contract.",
+    "title": "Rent out or sell your Reem Island property",
+    "intro": "Own an apartment, office or shop on Reem Island? Register it below and an agent will contact you to value it, agree the plan with you and find the right tenant or buyer.",
+    "points": [
+      "Free to register, with no obligation",
+      "Residential and commercial property",
+      "For owners in the UAE and overseas"
+    ],
+    "services": [
+      {
+        "id": "rent-out",
+        "title": "Renting out your property",
+        "intro": "Find a reliable tenant at the right rent, with the paperwork done properly.",
+        "items": [
+          "A rental valuation based on recent lets in your building and nearby towers",
+          "Professional photos and a clear listing on the main property portals",
+          "Viewings arranged around you, whether the home is empty or tenanted",
+          "Tenant checks before you accept an offer",
+          "The tenancy contract drafted and registered on Tawtheeq",
+          "Help with the handover, inventory and security deposit"
+        ]
+      },
+      {
+        "id": "sell",
+        "title": "Selling your property",
+        "intro": "Reach serious buyers and keep the sale moving from offer to transfer.",
+        "items": [
+          "A sale valuation based on recent sales and the units on the market",
+          "Marketing to local buyers, investors and buyers from overseas",
+          "Viewings handled for you, with feedback after each one",
+          "Offers negotiated and buyers checked before you commit",
+          "Support with the sale agreement, any mortgage settlement and the developer's no-objection certificate",
+          "The transfer of ownership arranged through the Abu Dhabi real estate authorities"
+        ]
+      }
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      [
+        "Register your property",
+        "Tell us about the property and whether you want to rent it out or sell it. It takes about two minutes."
+      ],
+      [
+        "An agent contacts you",
+        "We call or message you to understand the property, your timing and the price you have in mind."
+      ],
+      [
+        "Valuation and plan",
+        "We visit or review the property, recommend a rent or asking price and agree the terms with you in writing."
+      ],
+      [
+        "Marketing and viewings",
+        "Your property is listed and promoted, and we handle enquiries and viewings."
+      ],
+      [
+        "Tenant or buyer agreed",
+        "We negotiate the offer and take care of the contract, registration and handover with you."
+      ]
+    ],
+    "documentsTitle": "What to have ready",
+    "documentsIntro": "Property listings in Abu Dhabi must be verified before they are advertised, so we will ask for these before marketing starts:",
+    "documents": [
+      "The title deed, or the sale and purchase agreement for an off-plan unit",
+      "A copy of the Emirates ID or passport of every owner",
+      "A power of attorney if someone is acting for the owner",
+      "For a tenanted property: the current tenancy contract and its Tawtheeq registration",
+      "For a mortgaged property: the name of the bank, so the settlement can be arranged on a sale"
+    ],
+    "whyTitle": "Why owners list on Reem Island",
+    "why": [
+      [
+        "Steady demand",
+        "Reem Island is next to Al Maryah Island, Abu Dhabi's financial district, and minutes from the city centre, so professionals and families look here all year."
+      ],
+      [
+        "Every kind of home",
+        "From studios to penthouses in Shams, Marina Square and City of Lights, there are tenants and buyers for every size and budget."
+      ],
+      [
+        "Lifestyle on the doorstep",
+        "Reem Mall, Reem Central Park, schools, clinics and waterfront promenades make the island easy to live on, which helps your property let and sell."
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Does it cost anything to register my property?",
+        "a": "No. Registering your property on this page is free and does not commit you to anything. An agent will explain our fees and agree them with you in writing before any marketing starts."
+      },
+      {
+        "q": "Can I register a property that is tenanted at the moment?",
+        "a": "Yes. Tell us when the current tenancy ends and we can plan the next let, or market the property to buyers with the tenant in place."
+      },
+      {
+        "q": "I live outside the UAE. Can you still help?",
+        "a": "Yes. Many Reem Island owners live overseas. We can work with you by phone, WhatsApp, email and video call, and with a power of attorney where one is needed."
+      },
+      {
+        "q": "Do you handle commercial property?",
+        "a": "Yes. We help owners rent out and sell offices, shops, showrooms and other commercial space on Reem Island, as well as apartments."
+      },
+      {
+        "q": "Can I sell an off-plan unit before handover?",
+        "a": "Often, yes, but it depends on the developer's resale rules and how much of the price has been paid. Register the unit and an agent will check what applies to your project."
+      },
+      {
+        "q": "What is Tawtheeq?",
+        "a": "Tawtheeq is Abu Dhabi's system for registering tenancy contracts. A registered contract protects both landlord and tenant, and tenants need it for things such as utility connections and residence visas."
+      }
+    ],
+    "formTitle": "Register your property"
   }
 }

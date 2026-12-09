@@ -6,6 +6,8 @@ type Events = {
   form_start: { intent: "rent" | "buy" };
   form_step_complete: { step: 1 | 2; intent: "rent" | "buy" };
   enquiry_submitted: { intent: "rent" | "buy" };
+  landlord_form_start: { listing: "rent" | "sell" };
+  landlord_submitted: { listing: "rent" | "sell" };
   phone_click: Record<string, never>;
   whatsapp_click: Record<string, never>;
 };

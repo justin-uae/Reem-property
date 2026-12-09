@@ -7,7 +7,26 @@ export type FieldErrors = Partial<Record<"name" | "phone" | "email" | "message",
 
 export const MESSAGE_MAX = 1000;
 
-export const budgetLabel = (intent: Intent) => (intent === "rent" ? "Annual rent (AED)" : "Purchase budget (AED)");
+/** Landlord registrations. The same lists are checked in public/contact.php. */
+export type Listing = "rent" | "sell";
+export const OCCUPANCY = ["Vacant", "Tenanted", "Owner-occupied"];
+export const FURNISHING = ["Unfurnished", "Furnished", "Partly furnished"];
+export const RELATIONSHIP = ["Owner", "Authorised representative"];
+export const OTHER_BUILDING = "Other building";
+export const priceLabel = (listing: Listing) => (listing === "rent" ? "Expected annual rent (AED)" : "Expected sale price (AED)");
+
+export type PropertyErrors = Partial<Record<"building" | "size" | "price", string>>;
+
+export function validateProperty({ building, size, price }: { building: string; size: string; price: string }): PropertyErrors {
+  const errors: PropertyErrors = {};
+  if (!building.trim()) errors.building = "Enter the building name.";
+  else if (building.trim().length > 100) errors.building = "Use 100 characters or fewer.";
+  if (size.trim() && !/^\d{2,6}$/.test(size.replace(/[,\s]/g, ""))) errors.size = "Enter the size in square feet, such as 1250.";
+  if (price.trim().length > 60) errors.price = "Use 60 characters or fewer.";
+  return errors;
+}
+
+export const budgetLabel =(intent: Intent) => (intent === "rent" ? "Annual rent (AED)" : "Purchase budget (AED)");
 export const unitLabel = (category: Category) => (category === "residential" ? "Bedrooms" : "Property type");
 
 /**

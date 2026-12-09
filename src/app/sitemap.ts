@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: `${siteUrl}/area-guide/` },
     { url: `${siteUrl}/contact/` },
+    { url: `${siteUrl}/landlords/` },
     { url: `${siteUrl}/guides/`, lastModified: latest },
     ...guides.map((g) => ({
       url: siteUrl + guidePath(g.slug),

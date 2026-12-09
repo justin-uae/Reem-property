@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/GuideCard";
 import { GuidesPreview } from "@/components/GuidesPreview";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { LandlordBand } from "@/components/LandlordBand";
 import { OffPlan } from "@/components/OffPlan";
 import { getContent, siteUrl } from "@/lib/content";
 
@@ -66,6 +67,7 @@ export default async function Home() {
         <OffPlan content={content} />
         <GuidePreview content={content} />
         <GuidesPreview />
+        <LandlordBand content={content} />
         <Contact content={content} />
       </main>
       <Footer content={content} />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import ReCAPTCHA from "react-google-recaptcha";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
 import { defaultCountry } from "@/lib/countries";
 import {
@@ -17,6 +17,7 @@ import {
 } from "@/lib/enquiry";
 import type { Content } from "@/lib/schema";
 import { CountryCode, detectCountry, dialFor } from "./CountryCode";
+import { Field, Select, StepMark, Switch } from "./FormParts";
 import { ENQUIRY_EVENT, type Pick } from "./links";
 
 type Step = "preferences" | "contact" | "sent";
@@ -205,7 +206,7 @@ export function EnquiryForm({
     <form method="post" action="/contact.php" noValidate onSubmit={submit} className={`@container ${card}`} aria-label="Property enquiry">
       <ol className="flex items-center gap-2.5 text-[0.9375rem] sm:gap-4 sm:text-base">
         <StepMark number={1} label="Preferences" active={step === "preferences"} done={step === "contact"} />
-        <li aria-hidden className={`h-0.5 flex-1 rounded ${step === "contact" ? "bg-action" : "bg-line"}`} />
+        <li aria-hidden className={`h-0.5 min-w-4 flex-1 rounded ${step === "contact" ? "bg-action" : "bg-line"}`} />
         <StepMark number={2} label="Contact details" active={step === "contact"} done={false} />
       </ol>
 
@@ -256,7 +257,7 @@ export function EnquiryForm({
               setIntent(v);
             }}
           />
-          <div className="mt-5 grid gap-4 @md:grid-cols-2 @md:gap-5">
+          <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 @md:grid-cols-2 @md:gap-5">
             <Select
               label={unitLabel(category)}
               id="enquiry-unit"
@@ -278,21 +279,23 @@ export function EnquiryForm({
         </div>
       ) : (
         <>
-          <div className="mt-5 flex items-start justify-between gap-4 rounded-xl bg-tint px-4 py-3 leading-snug">
-            <p>
-              <strong className="font-semibold text-ink">
-                {categoryLabel}, {intent === "rent" ? "rent" : "buy"}
-              </strong>{" "}
-              in {area}
-              {pick && <>, {pick.name}</>}
-              <br />
-              {unitLabel(category)}: {units[category]}. {budgetLabel(intent)}: {budgets[key]}
-            </p>
-            <button type="button" className="text-link -my-2 min-h-11 shrink-0" disabled={sending} onClick={() => go("preferences")}>
-              Edit<span className="sr-only"> preferences</span>
-            </button>
+          {/* Each detail on its own short line, so nothing breaks mid-phrase on a phone. */}
+          <div className="mt-5 rounded-xl bg-tint px-4 py-3 leading-snug">
+            <div className="flex items-center justify-between gap-4">
+              <strong className="truncate font-semibold text-ink">
+                {categoryLabel} · {intent === "rent" ? "Rent" : "Buy"}
+              </strong>
+              <button type="button" className="text-link -my-2 min-h-11 shrink-0" disabled={sending} onClick={() => go("preferences")}>
+                Edit<span className="sr-only"> preferences</span>
+              </button>
+            </div>
+            <ul className="text-[0.9375rem] [&>li]:truncate">
+              <li>{pick ? pick.name : area}</li>
+              <li>{units[category] === "Any" ? `${unitLabel(category)}: any` : units[category]}</li>
+              <li>{budgets[key] === "Any" ? (intent === "rent" ? "Rent: any" : "Budget: any") : `AED ${budgets[key]}`}</li>
+            </ul>
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-x-5">
+          <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 sm:gap-x-5">
             <div className="sm:col-span-2">
               <Field id="enquiry-name" label="Name" error={errors.name}>
                 {(a11y) => (
@@ -308,8 +311,8 @@ export function EnquiryForm({
                 )}
               </Field>
             </div>
-            <p id="enquiry-method" className="-mb-2 text-[0.9375rem] sm:col-span-2">
-              Give us a number, an email address, or both.
+            <p id="enquiry-method" className="-mb-2 text-[0.9375rem] sm:col-span-2 truncate">
+              A phone number, an email, or both.
             </p>
             <div className="sm:col-span-2">
               <Field id="enquiry-phone" label="Mobile or WhatsApp" error={errors.phone} hint="enquiry-method">
@@ -367,11 +370,15 @@ export function EnquiryForm({
                   />
                 )}
               </Field>
-              <p id="enquiry-message-hint" className="mt-1.5 flex justify-between gap-4 text-sm">
-                <span>Move-in date, view, floor, parking or anything else that matters to you.</span>
-                <span className="shrink-0 tabular-nums" aria-hidden>
-                  {contact.message.length}/{MESSAGE_MAX}
-                </span>
+              <p id="enquiry-message-hint" className="mt-1.5 flex justify-between gap-3 text-sm [&>span:first-child]:min-w-0 [&>span:first-child]:truncate">
+                {/* The count only appears near the limit, so the hint keeps the whole line. */}
+                {contact.message.length > MESSAGE_MAX - 200 ? (
+                  <span className="tabular-nums">
+                    {contact.message.length} of {MESSAGE_MAX} characters
+                  </span>
+                ) : (
+                  <span>Move-in date, view, floor or parking.</span>
+                )}
               </p>
             </div>
           </div>
@@ -389,14 +396,14 @@ export function EnquiryForm({
           <div role="alert">
             {problem && <p className="mt-4 rounded-xl border border-danger px-4 py-3 text-danger">{problem}</p>}
           </div>
-          <button type="submit" disabled={sending} className="btn btn-primary mt-6 min-h-13 w-full text-lg">
+          <button type="submit" disabled={sending} className="btn btn-primary mt-6 min-h-13 w-full whitespace-nowrap px-4 text-base @sm:text-lg">
             {sending ? "Sending your request…" : problem ? "Try again" : "Request Property Options"}
           </button>
         </>
       )}
 
-      <p className="mt-4 text-sm">
-        An agent will contact you about your request. Read our{" "}
+      <p className="mt-4 text-center text-sm">
+        Read our{" "}
         <Link href="/privacy/" target="_blank" prefetch={false} className="text-link">
           privacy notice<span className="sr-only"> (opens in a new tab)</span>
         </Link>
@@ -406,93 +413,5 @@ export function EnquiryForm({
         <p className="mt-3 text-sm font-semibold text-ink">This form needs JavaScript. Please turn it on to send your enquiry.</p>
       </noscript>
     </form>
-  );
-}
-
-function Switch<T extends string>(props: {
-  legend: string;
-  name: string;
-  value: T;
-  options: [T, string][];
-  onChange: (value: T) => void;
-}) {
-  return (
-    <fieldset className="mt-5">
-      <legend className="sr-only">{props.legend}</legend>
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-tint p-1">
-        {props.options.map(([value, label]) => (
-          <label
-            key={value}
-            className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg font-semibold text-ink transition-colors has-checked:bg-action has-checked:text-on-action has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-action"
-          >
-            <input
-              type="radio"
-              name={props.name}
-              value={value}
-              className="sr-only"
-              checked={props.value === value}
-              onChange={() => props.onChange(value)}
-            />
-            {label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-function StepMark({ number, label, active, done }: { number: number; label: string; active: boolean; done: boolean }) {
-  return (
-    <li aria-current={active ? "step" : undefined} className={`flex items-center gap-2.5 ${active || done ? "font-semibold text-ink" : ""}`}>
-      <span
-        aria-hidden
-        className={`grid size-8 shrink-0 place-items-center rounded-full text-[0.9375rem] font-semibold ${active || done ? "bg-action text-on-action" : "bg-tint text-ink"}`}
-      >
-        {done ? "✓" : number}
-      </span>
-      {label}
-      {done && <span className="sr-only"> (completed)</span>}
-    </li>
-  );
-}
-
-function Select(props: { label: string; id: string; value: string; options: string[]; onChange: (value: string) => void }) {
-  return (
-    <div>
-      <label htmlFor={props.id} className="font-semibold text-ink">
-        {props.label}
-      </label>
-      <select id={props.id} className="control control-select mt-1.5" value={props.value} onChange={(e) => props.onChange(e.target.value)}>
-        {props.options.map((o) => (
-          <option key={o}>{o}</option>
-        ))}
-      </select>
-    </div>
-  );
-}
-
-function Field(props: {
-  id: string;
-  label: string;
-  optional?: boolean;
-  error?: string;
-  hint?: string;
-  children: (a11y: { id: string; "aria-invalid": boolean; "aria-describedby": string | undefined }) => ReactNode;
-}) {
-  const errorId = `${props.id}-error`;
-  const describedBy = [props.error && errorId, props.hint].filter(Boolean).join(" ") || undefined;
-  return (
-    <div>
-      <label id={`${props.id}-label`} htmlFor={props.id} className="mb-1.5 block font-semibold text-ink">
-        {props.label}
-        {props.optional && <span className="font-normal text-body"> (optional)</span>}
-      </label>
-      {props.children({ id: props.id, "aria-invalid": Boolean(props.error), "aria-describedby": describedBy })}
-      {props.error && (
-        <p id={errorId} className="mt-1.5 text-sm leading-snug text-danger">
-          {props.error}
-        </p>
-      )}
-    </div>
   );
 }

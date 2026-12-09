@@ -44,6 +44,11 @@ export async function Footer({ content: { brand, contact, area } }: { content: C
                 Contact us
               </Link>
             </li>
+            <li>
+              <Link href="/landlords/" className="text-link inline-flex min-h-11 items-center">
+                Rent out or sell your property
+              </Link>
+            </li>
           </ul>
         </div>
         {groups.map(([title, links]) => (
@@ -69,6 +74,11 @@ export async function Footer({ content: { brand, contact, area } }: { content: C
           <li>
             <Link href="/contact/" className="text-link inline-flex min-h-11 items-center">
               Contact
+            </Link>
+          </li>
+          <li>
+            <Link href="/landlords/" className="text-link inline-flex min-h-11 items-center">
+              Landlords
             </Link>
           </li>
           <li>

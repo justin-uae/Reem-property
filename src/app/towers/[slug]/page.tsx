@@ -190,6 +190,16 @@ export default async function TowerPage({ params }: PageProps<"/towers/[slug]">)
               compare it with <Link href="/off-plan/" className="text-link">off-plan projects on Reem Island</Link>.
             </p>
 
+            <h2 className="title-md pt-6">Own an apartment in {tower.name}?</h2>
+            <p>
+              If you own an apartment in {tower.name}, we can help you rent it out or sell it, from the valuation and marketing to the tenancy
+              contract or transfer.{" "}
+              <Link href={`/landlords/?building=${tower.slug}`} className="text-link">
+                Register your property
+              </Link>{" "}
+              and an agent will contact you.
+            </p>
+
             <h2 className="title-md pt-6">Getting around</h2>
             <p>
               Reem Island is linked to Abu Dhabi island by bridges into the Tourist Club Area, to Al Maryah Island next door, and to Sheikh Khalifa

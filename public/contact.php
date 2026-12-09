@@ -1,5 +1,5 @@
 <?php
-// contact.php - Property enquiry handler with reCAPTCHA v2
+// contact.php - Property enquiry and landlord registration handler with reCAPTCHA v2
 
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
@@ -72,7 +72,31 @@ $email = field($data, 'email', 255);
 $source = field($data, 'sourcePage', 500);
 $recaptchaToken = field($data, 'recaptchaToken', 8000);
 
-if (($category !== 'residential' && $category !== 'commercial') || ($intent !== 'rent' && $intent !== 'buy') || $unit === '' || $budget === '') {
+// Landlord registrations (from /landlords/) send formType "landlord" and these extra fields.
+$formType = field($data, 'formType', 20) === 'landlord' ? 'landlord' : 'enquiry';
+$listing = field($data, 'listing', 10);
+$size = field($data, 'size', 10);
+$price = field($data, 'price', 61);
+$occupancy = field($data, 'occupancy', 30);
+$furnishing = field($data, 'furnishing', 30);
+$relationship = field($data, 'relationship', 40);
+
+if ($formType === 'landlord') {
+    // The same lists as src/lib/enquiry.ts.
+    if (
+        ($category !== 'residential' && $category !== 'commercial')
+        || ($listing !== 'rent' && $listing !== 'sell')
+        || $unit === ''
+        || $building === ''
+        || ($size !== '' && !preg_match('/^\d{2,6}$/', $size))
+        || preg_match('/^.{61}/u', $price)
+        || !in_array($occupancy, ['Vacant', 'Tenanted', 'Owner-occupied'], true)
+        || ($furnishing !== '' && !in_array($furnishing, ['Unfurnished', 'Furnished', 'Partly furnished'], true))
+        || !in_array($relationship, ['Owner', 'Authorised representative'], true)
+    ) {
+        respond(422, false, 'Check your property details and try again.');
+    }
+} elseif (($category !== 'residential' && $category !== 'commercial') || ($intent !== 'rent' && $intent !== 'buy') || $unit === '' || $budget === '') {
     respond(422, false, 'Check your property preferences and try again.');
 }
 
@@ -133,13 +157,7 @@ $path = parse_url($source, PHP_URL_PATH);
 $query = parse_url($source, PHP_URL_QUERY);
 $sourcePage = 'https://' . SITE_DOMAIN . (is_string($path) ? $path : '/') . (is_string($query) ? '?' . $query : '');
 
-$rows = [
-    'Residential / Commercial' => $categoryLabel,
-    'Rent / Buy' => $intentLabel,
-    'Area' => SITE_AREA,
-    $buildingKind => $building !== '' ? $building : 'No preference',
-    $category === 'residential' ? 'Bedrooms' : 'Property type' => $unit,
-    $intent === 'rent' ? 'Annual rent (AED)' : 'Purchase budget (AED)' => $budget,
+$contactRows = [
     'Name' => $name,
     'Mobile / WhatsApp' => $phone !== '' ? $phone . (preg_match('/^[A-Z]{2}$/', $country) ? ' (' . $country . ')' : '') : 'Not given',
     'Email' => $email !== '' ? $email : 'Not given',
@@ -147,6 +165,39 @@ $rows = [
     'Source page' => $sourcePage,
     'Received' => gmdate('j F Y, H:i') . ' UTC',
 ];
+
+if ($formType === 'landlord') {
+    $rows = [
+        'Owner wants to' => $listing === 'rent' ? 'Rent out' : 'Sell',
+        'Residential / Commercial' => $categoryLabel,
+        'Area' => SITE_AREA,
+        'Building' => $building,
+        $category === 'residential' ? 'Bedrooms' : 'Property type' => $unit,
+        'Size' => $size !== '' ? number_format((int) $size) . ' sq ft' : 'Not given',
+        'Current status' => $occupancy,
+    ];
+    if ($furnishing !== '') {
+        $rows['Furnishing'] = $furnishing;
+    }
+    $rows[$listing === 'rent' ? 'Expected annual rent (AED)' : 'Expected sale price (AED)'] = $price !== '' ? $price : 'Not given';
+    $rows['Contact is the'] = $relationship;
+    $rows = array_merge($rows, $contactRows);
+    $emailTitle = 'New landlord registration';
+    $formName = 'landlord registration form';
+    $subject = 'Landlord: ' . ($listing === 'rent' ? 'rent out' : 'sell') . ', ' . strtolower($categoryLabel) . ', ' . $building . ' (' . SITE_AREA . ')';
+} else {
+    $rows = array_merge([
+        'Residential / Commercial' => $categoryLabel,
+        'Rent / Buy' => $intentLabel,
+        'Area' => SITE_AREA,
+        $buildingKind => $building !== '' ? $building : 'No preference',
+        $category === 'residential' ? 'Bedrooms' : 'Property type' => $unit,
+        $intent === 'rent' ? 'Annual rent (AED)' : 'Purchase budget (AED)' => $budget,
+    ], $contactRows);
+    $emailTitle = 'New property enquiry';
+    $formName = 'enquiry form';
+    $subject = $categoryLabel . ' ' . strtolower($intentLabel) . ' enquiry: ' . SITE_AREA . ($building !== '' ? ', ' . $building : '');
+}
 
 $rowsHtml = '';
 foreach ($rows as $label => $value) {
@@ -159,12 +210,11 @@ foreach ($rows as $label => $value) {
 $emailBody = "<!DOCTYPE html>\r\n<html>\r\n<head><meta charset=\"UTF-8\"></head>\r\n"
     . "<body style=\"margin:0;padding:20px;background:#eef3fb;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.5\">\r\n"
     . "<div style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden\">\r\n"
-    . "<div style=\"background:#0b3fd1;color:#ffffff;padding:24px 30px;font-size:21px;font-weight:bold\">New property enquiry</div>\r\n"
+    . "<div style=\"background:#0b3fd1;color:#ffffff;padding:24px 30px;font-size:21px;font-weight:bold\">" . htmlspecialchars($emailTitle) . "</div>\r\n"
     . "<div style=\"padding:14px 30px 26px\">\r\n<table style=\"width:100%;border-collapse:collapse\">\r\n" . $rowsHtml . "</table>\r\n</div>\r\n"
-    . "<div style=\"background:#0c1a4b;color:#ffffff;padding:16px 30px;font-size:13px\">" . htmlspecialchars(SITE_NAME) . "<br>\r\nSent from the enquiry form on " . htmlspecialchars(SITE_DOMAIN) . "</div>\r\n"
+    . "<div style=\"background:#0c1a4b;color:#ffffff;padding:16px 30px;font-size:13px\">" . htmlspecialchars(SITE_NAME) . "<br>\r\nSent from the " . $formName . " on " . htmlspecialchars(SITE_DOMAIN) . "</div>\r\n"
     . "</div>\r\n</body>\r\n</html>\r\n";
 
-$subject = $categoryLabel . ' ' . strtolower($intentLabel) . ' enquiry: ' . SITE_AREA . ($building !== '' ? ', ' . $building : '');
 $subject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 
 $headers = "MIME-Version: 1.0\r\n";

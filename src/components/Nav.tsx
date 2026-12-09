@@ -7,6 +7,7 @@ const links = [
   ["Off-plan", "/off-plan/"],
   ["Area Guide", "/area-guide/"],
   ["Abu Dhabi Guides", "/guides/"],
+  ["Landlords", "/landlords/"],
   ["Contact", "/contact/"],
 ];
 
