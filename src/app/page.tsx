@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
+import { BrowseBy } from "@/components/BrowseBy";
 import { Buildings } from "@/components/Buildings";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -60,9 +61,10 @@ export default async function Home() {
       <a href="#enquiry" className="btn btn-primary fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">
         Skip to the enquiry form
       </a>
-      <Header content={content} />
+      <Header content={content} current="/" />
       <main>
         <Hero content={content} />
+        <BrowseBy />
         <Buildings content={content} />
         <OffPlan content={content} />
         <GuidePreview content={content} />

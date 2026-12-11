@@ -31,6 +31,11 @@ ErrorDocument 404 /404.html
   AddType image/avif .avif
 </IfModule>
 
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript text/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+
+# Gzip for browsers without Brotli. Brotli runs first when both modules are installed.
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json application/xml text/xml image/svg+xml
 </IfModule>

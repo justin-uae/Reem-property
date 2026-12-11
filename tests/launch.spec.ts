@@ -81,7 +81,7 @@ test("buy enquiry: budget label, building prefill, editing keeps contact details
   await page.locator("#buildings").getByRole("link", { name: "Sky Tower", exact: true }).click();
   await expect(page).toHaveURL(/\/towers\/sky-tower\/$/);
   await expect(page.getByText("Building: Sky Tower")).toBeVisible();
-  await page.getByText("Buy", { exact: true }).click();
+  await page.getByRole("form", { name: "Property enquiry" }).getByText("Buy", { exact: true }).click();
   await expect(page.getByLabel("Annual rent (AED)")).toHaveCount(0);
   await page.getByLabel("Purchase budget (AED)").selectOption("1.2 to 2 million");
   await page.getByRole("button", { name: "Continue" }).click();
@@ -105,10 +105,10 @@ test("buy enquiry: budget label, building prefill, editing keeps contact details
 });
 
 test("switching Rent and Buy keeps each budget", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" });
   await page.getByLabel("Annual rent (AED)").selectOption("Over 180,000");
-  await page.getByText("Buy", { exact: true }).click();
-  await page.getByText("Rent", { exact: true }).click();
+  await page.getByRole("form", { name: "Property enquiry" }).getByText("Buy", { exact: true }).click();
+  await page.getByRole("form", { name: "Property enquiry" }).getByText("Rent", { exact: true }).click();
   await expect(page.getByLabel("Annual rent (AED)")).toHaveValue("Over 180,000");
 });
 
@@ -200,6 +200,7 @@ test("search basics and section links", async ({ page, request }) => {
 });
 
 test("every area guide is indexable, linked and in the sitemap", async ({ page, request }) => {
+  test.setTimeout(120_000);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const guides = [...sitemap.matchAll(/<loc>[^<]*(\/guides\/[^<]+\/)<\/loc>/g)].map((m) => m[1]);
   expect(guides.length).toBeGreaterThanOrEqual(30);
@@ -248,7 +249,7 @@ test("a guide page fits a small phone and links to the enquiry form", async ({ p
 
 test("commercial enquiry with a chosen country code and additional information", async ({ page }) => {
   await page.goto("/");
-  await page.getByText("Commercial", { exact: true }).click();
+  await page.getByRole("form", { name: "Property enquiry" }).getByText("Commercial", { exact: true }).click();
   await expect(page.getByLabel("Bedrooms")).toHaveCount(0);
   await page.getByLabel("Property type").selectOption("Office");
   await page.getByLabel("Annual rent (AED)").selectOption("100,000 to 250,000");
@@ -281,10 +282,10 @@ test("commercial enquiry with a chosen country code and additional information",
 
 test("the country code starts as the visitor's country and switching Residential keeps choices", async ({ page }) => {
   await page.route("https://api.country.is/", (route) => route.fulfill({ contentType: "application/json", body: '{"country":"IN"}' }));
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" });
   await page.getByLabel("Bedrooms").selectOption("3 bedrooms");
-  await page.getByText("Commercial", { exact: true }).click();
-  await page.getByText("Residential", { exact: true }).click();
+  await page.getByRole("form", { name: "Property enquiry" }).getByText("Commercial", { exact: true }).click();
+  await page.getByRole("form", { name: "Property enquiry" }).getByText("Residential", { exact: true }).click();
   await expect(page.getByLabel("Bedrooms")).toHaveValue("3 bedrooms");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("button", { name: /India \+91/ })).toBeVisible();
@@ -341,6 +342,7 @@ async function checkPages(page: Page, request: import("@playwright/test").APIReq
 }
 
 test("towers: home page preview, a listing of every tower and a page for each", async ({ page, request }) => {
+  test.setTimeout(120_000);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>[^<]*(\/towers\/[^<]+\/)<\/loc>/g)].map((m) => m[1]);
   expect(paths.length).toBeGreaterThanOrEqual(30);
@@ -392,15 +394,18 @@ test("off-plan: home page preview, a listing of every project and enquiries name
 
 test("main pages: keyword titles, one h1, linked from the menu and footer", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Reem Island Apartments for Rent or Buy in Al Reem, Abu Dhabi");
+  await expect(page).toHaveTitle("Reem Island Apartments for Rent & Sale | Abu Dhabi");
   await expect(page.locator("h1")).toHaveCount(1);
   expect(await page.content()).not.toMatch(/agent-led/i);
   const menu = await page.getByRole("navigation", { name: "Main" }).getByRole("link").evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href")]));
   expect(menu).toEqual([
-    ["Towers", "/towers/"],
+    ["Home", "/"],
+    ["Rent", "/apartments-for-rent/"],
+    ["Buy", "/apartments-for-sale/"],
     ["Off-plan", "/off-plan/"],
-    ["Area Guide", "/area-guide/"],
-    ["Abu Dhabi Guides", "/guides/"],
+    ["Towers", "/towers/"],
+    ["Commercial", "/commercial-property/"],
+    ["Guides", "/guides/"],
     ["Landlords", "/landlords/"],
     ["Contact", "/contact/"],
   ]);
@@ -415,7 +420,7 @@ test("main pages: keyword titles, one h1, linked from the menu and footer", asyn
 
   // Every internal link on the main pages works.
   const internal = new Set<string>();
-  for (const path of ["/", "/towers/", "/off-plan/", "/area-guide/", "/contact/", "/towers/sky-tower/"]) {
+  for (const path of ["/", "/towers/", "/off-plan/", "/area-guide/", "/contact/", "/towers/sky-tower/", "/apartments-for-rent/", "/apartments-for-sale/2-bedroom/", "/guides/tamouh-reem-island/"]) {
     await page.goto(path);
     for (const href of await page.locator('a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) internal.add(href.split("#")[0]);
   }
@@ -436,7 +441,7 @@ test("landlords: a page linked from the menu, home page and towers, and registra
   await page.goto("/towers/sun-tower/");
   await page.getByRole("link", { name: "Register your property" }).click();
   await expect(page).toHaveURL(/\/landlords\/\?building=sun-tower$/);
-  await expect(page.getByLabel("Building on Reem Island")).toHaveValue("Sun Tower");
+  await expect(page.getByLabel("Building name")).toHaveValue("Sun Tower");
 
   await page.getByText("Sell", { exact: true }).click();
   await page.getByLabel("Bedrooms").selectOption("2 bedrooms");
@@ -450,7 +455,7 @@ test("landlords: a page linked from the menu, home page and towers, and registra
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByText("Residential · Sell", { exact: true })).toBeVisible();
   for (const line of ["Sun Tower", "2 bedrooms", "Tenanted · Furnished", "1,450 sq ft", "AED 2,100,000"])
-    await expect(page.getByRole("listitem").filter({ hasText: new RegExp(`^${line}$`) })).toBeVisible();
+    await expect(page.getByRole("form", { name: "Landlord registration" }).getByRole("listitem").filter({ hasText: new RegExp(`^${line}$`) })).toBeVisible();
   await page.getByLabel("Name", { exact: true }).fill("Test Owner");
   await page.getByLabel("Your role").selectOption("Authorised representative");
   await phoneField(page).fill("050 000 0009");
@@ -492,4 +497,44 @@ test("landlords: a page linked from the menu, home page and towers, and registra
   expect(await post({})).toBe(200);
   expect(inbox[1].subject).toBe("Landlord: rent out, commercial, Addax Tower (Reem Island, Abu Dhabi)");
   expect((inbox[1].text ?? "").replace(/\s+/g, " ")).toContain("Property type: Office");
+
+});
+
+test("landlords: the building name is required and the email has every detail", async ({ page }) => {
+  await page.goto("/landlords/");
+  await page.getByLabel("Bedrooms").selectOption("Studio");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByText("Enter the building name.")).toBeVisible();
+  await expect(page.getByLabel("Building name")).toBeFocused();
+  await page.getByLabel("Building name").fill("Marina Blue Tower");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("Name", { exact: true }).fill("Email Check");
+  await page.getByLabel("Email").fill("owner@example.test");
+  await page.getByRole("button", { name: "Register My Property" }).click();
+
+  await expect(page.getByRole("heading", { name: "Thanks. We’ve received your property details." })).toBeVisible();
+  expect(inbox).toHaveLength(1);
+  expect(inbox[0].subject).toBe("Landlord: rent out, residential, Marina Blue Tower (Reem Island, Abu Dhabi)");
+  expect(inbox[0].replyTo?.text).toBe("owner@example.test");
+  const text = (inbox[0].text ?? "").replace(/\s+/g, " ");
+  for (const line of [
+    "New landlord registration",
+    "Owner wants to: Rent out",
+    "Residential / Commercial: Residential",
+    "Area: Reem Island, Abu Dhabi",
+    "Building: Marina Blue Tower",
+    "Bedrooms: Studio",
+    "Size: Not given",
+    "Current status: Vacant",
+    "Furnishing: Unfurnished",
+    "Expected annual rent (AED): Not given",
+    "Contact is the: Owner",
+    "Name: Email Check",
+    "Mobile / WhatsApp: Not given",
+    "Email: owner@example.test",
+    "Additional information: None",
+    "Source page: https://example.test/landlords/",
+    "Sent from the landlord registration form",
+  ])
+    expect(text).toContain(line);
 });

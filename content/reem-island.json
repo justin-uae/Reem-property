@@ -18,21 +18,21 @@
     }
   },
   "contact": {
-    "phone": "",
-    "whatsapp": "",
+    "phone": "+971 2 634 1661",
+    "whatsapp": "+971 2 634 1661",
     "email": "contact@reemislandapartments.com"
   },
   "analytics": {
     "ga4Id": ""
   },
   "seo": {
-    "title": "Reem Island Apartments for Rent or Buy in Al Reem, Abu Dhabi",
+    "title": "Reem Island Apartments for Rent & Sale | Abu Dhabi",
     "description": "Find apartments for rent or sale on Al Reem Island, Abu Dhabi. Browse every tower, off-plan projects and area guides, and get matched with suitable homes.",
     "privacyTitle": "Privacy Notice | Reem Island Apartments",
     "privacyDescription": "How Reem Island Apartments uses the details you share in an apartment enquiry."
   },
   "hero": {
-    "heading": "Reem Island apartments for rent or buy",
+    "heading": "Apartments for Rent and Sale on Reem Island",
     "intro": "Tell us what you are looking for in Al Reem and one of our agents will contact you with apartments that suit you.",
     "image": {
       "src": "/images/hero.avif",
@@ -121,13 +121,13 @@
   },
   "buildings": {
     "title": "Residential towers on Reem Island",
-    "intro": "The main residential towers on Al Reem Island, from Shams in the east to Marina Square and City of Lights in the west. Open a tower to see apartments, location and nearby amenities.",
+    "intro": "Every residential building on Al Reem Island, from Shams in the east to Marina Square, City of Lights, Najmat and Tamouh. Open a tower to see apartments, location and nearby amenities.",
     "items": [
       {
         "name": "Sky Tower",
         "image": {
           "src": "/images/tower-sky-tower.avif",
-          "alt": "Sky Tower, Reem Island"
+          "alt": "Illustration of Sky Tower: a very tall slender tower of curved blue glass that twists and tapers to a sharp point, the tallest building in view"
         },
         "location": "Shams Gate District",
         "homes": "1 to 4‑bed apartments, duplex penthouses",
@@ -145,7 +145,7 @@
         "name": "Sun Tower",
         "image": {
           "src": "/images/tower-sun-tower.avif",
-          "alt": "Sun Tower, Reem Island"
+          "alt": "Illustration of Sun Tower: a tall elliptical tower with smooth blue-green glass and thin white horizontal bands, rising from a low podium"
         },
         "location": "Shams",
         "homes": "1 to 3‑bed apartments, 4‑bed penthouses",
@@ -163,7 +163,7 @@
         "name": "The Gate Tower 1",
         "image": {
           "src": "/images/tower-the-gate-tower-1.avif",
-          "alt": "The Gate Tower 1, Reem Island"
+          "alt": "Illustration of The Gate Tower 1: three tall pale stone-and-glass towers joined at the very top by one long horizontal sky bridge, seen from the west end with the first tower nearest"
         },
         "location": "Gate Towers, Shams",
         "homes": "Studios to 3‑bed apartments, penthouses",
@@ -181,7 +181,7 @@
         "name": "The Gate Tower 2",
         "image": {
           "src": "/images/tower-the-gate-tower-2.avif",
-          "alt": "The Gate Tower 2, Reem Island"
+          "alt": "Illustration of The Gate Tower 2: the middle of three tall pale towers joined at the top by a long horizontal sky bridge, seen from directly underneath the bridge looking up"
         },
         "district": "Shams",
         "location": "Gate Towers, Shams",
@@ -192,7 +192,7 @@
         "name": "The Gate Tower 3",
         "image": {
           "src": "/images/tower-the-gate-tower-3.avif",
-          "alt": "The Gate Tower 3, Reem Island"
+          "alt": "Illustration of The Gate Tower 3: three tall pale towers joined at the top by a horizontal sky bridge, seen from far to the east so the three towers overlap"
         },
         "district": "Shams",
         "location": "Gate Towers, Shams",
@@ -203,7 +203,7 @@
         "name": "Meera Shams Tower 1",
         "image": {
           "src": "/images/tower-meera-shams-tower-1.avif",
-          "alt": "Meera Shams Tower 1, Reem Island"
+          "alt": "Illustration of Meera Shams Tower 1: a mid-height residential tower with a white concrete grid frame and blue glass, a twin tower beside it"
         },
         "district": "Shams",
         "location": "Meera Shams, Shams",
@@ -213,7 +213,7 @@
         "name": "Meera Shams Tower 2",
         "image": {
           "src": "/images/tower-meera-shams-tower-2.avif",
-          "alt": "Meera Shams Tower 2, Reem Island"
+          "alt": "Illustration of Meera Shams Tower 2: two identical mid-height white-framed residential towers side by side, the right-hand one in focus"
         },
         "district": "Shams",
         "location": "Meera Shams, Shams",
@@ -223,7 +223,7 @@
         "name": "The Bridges",
         "image": {
           "src": "/images/tower-the-bridges.avif",
-          "alt": "The Bridges, Reem Island"
+          "alt": "Illustration of The Bridges: a group of five white mid-rise apartment towers along a narrow canal crossed by small footbridges"
         },
         "location": "Canalside, Shams",
         "homes": "Studios to 3‑bed apartments",
@@ -241,7 +241,7 @@
         "name": "Mangrove Place",
         "image": {
           "src": "/images/tower-mangrove-place.avif",
-          "alt": "Mangrove Place, Reem Island"
+          "alt": "Illustration of Mangrove Place: a cream limestone-clad 20-storey tower with deep recessed balconies and low townhouses along its base"
         },
         "location": "Opposite Shams Boutik mall",
         "homes": "1 to 3‑bed apartments, 4‑bed townhouses",
@@ -259,7 +259,7 @@
         "name": "Yasmina Residence",
         "image": {
           "src": "/images/tower-yasmina-residence.avif",
-          "alt": "Yasmina Residence, Reem Island"
+          "alt": "Illustration of Yasmina Residence: low-rise six-storey white apartment buildings with wide terraces beside mangroves and a small sandy beach"
         },
         "location": "By the mangroves, Shams",
         "homes": "1 to 3‑bed apartments, duplexes",
@@ -277,7 +277,7 @@
         "name": "Beach Towers",
         "image": {
           "src": "/images/tower-beach-towers.avif",
-          "alt": "Beach Towers, Reem Island"
+          "alt": "Illustration of Beach Towers: a pair of beige mid-rise towers with bronze window frames near a shoreline"
         },
         "district": "Shams",
         "location": "Shams waterfront",
@@ -287,7 +287,7 @@
         "name": "Amaya Towers",
         "image": {
           "src": "/images/tower-amaya-towers.avif",
-          "alt": "Amaya Towers, Reem Island"
+          "alt": "Illustration of Amaya Towers: two 25-storey residential towers in warm sandstone and glass sharing one landscaped podium"
         },
         "district": "Shams",
         "location": "Shams waterfront",
@@ -298,7 +298,7 @@
         "name": "Oceanscape",
         "image": {
           "src": "/images/tower-oceanscape.avif",
-          "alt": "Oceanscape, Reem Island"
+          "alt": "Illustration of Oceanscape: a tall tower with rippling wave-like white balconies wrapping a glass core, on the waterfront"
         },
         "district": "Shams",
         "location": "Shams waterfront"
@@ -307,7 +307,7 @@
         "name": "Reflection",
         "image": {
           "src": "/images/tower-reflection.avif",
-          "alt": "Reflection, Reem Island"
+          "alt": "Illustration of Reflection: a sleek tower clad in mirror-like silver glass that reflects the sky and the towers around it"
         },
         "district": "Shams",
         "location": "Shams"
@@ -316,16 +316,289 @@
         "name": "Parkside Residence",
         "image": {
           "src": "/images/tower-parkside-residence.avif",
-          "alt": "Parkside Residence, Reem Island"
+          "alt": "Illustration of Parkside Residence: a 14-storey apartment building with timber-coloured panels and planted balconies beside a park"
         },
         "district": "Shams",
         "location": "Shams"
       },
       {
+        "name": "Boardwalk Residence",
+        "image": {
+          "src": "/images/tower-boardwalk-residence.avif",
+          "alt": "Illustration of Boardwalk Residence: a slim tower in copper-toned panels standing behind a timber waterfront boardwalk"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, near Reem Central Park",
+        "homes": "2 and 3‑bed apartments",
+        "facilities": [
+          "Rooftop pool",
+          "Gym",
+          "24-hour concierge"
+        ],
+        "parking": "Basement parking"
+      },
+      {
+        "name": "The Arc",
+        "image": {
+          "src": "/images/tower-the-arc.avif",
+          "alt": "Illustration of The Arc: a curved, arc-shaped residential building of pale stone and glass beside three tall towers joined by a sky bridge"
+        },
+        "district": "Shams",
+        "location": "Shams Gate District, beside The Gate Towers",
+        "homes": "Studios, 1 and 2‑bed apartments by Aldar"
+      },
+      {
+        "name": "The Residence Central Park",
+        "image": {
+          "src": "/images/tower-the-residence-central-park.avif",
+          "alt": "Illustration of The Residence Central Park: a 20-storey cream and glass apartment tower overlooking a large green park with palm trees"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, near Reem Central Park",
+        "homes": "1 to 3‑bed apartments",
+        "facilities": [
+          "Pool",
+          "Children's pool",
+          "Gym",
+          "Play area"
+        ]
+      },
+      {
+        "name": "Al Qurm View",
+        "image": {
+          "src": "/images/tower-al-qurm-view.avif",
+          "alt": "Illustration of Al Qurm View: a waterfront residential tower with full-height glass and wide balconies facing mangroves and calm water"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, on the waterfront",
+        "homes": "Apartments and penthouses",
+        "nearby": "Reem Central Park"
+      },
+      {
+        "name": "Park View Tower",
+        "image": {
+          "src": "/images/tower-park-view-tower.avif",
+          "alt": "Illustration of Park View Tower: a mid-rise apartment tower with white balconies and bronze glass right beside a landscaped park"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, beside Reem Central Park",
+        "homes": "2 and 3‑bed apartments and duplexes",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Sauna",
+          "Play area"
+        ],
+        "parking": "Covered parking for residents",
+        "nearby": "Reem Central Park and the Meera Shams towers"
+      },
+      {
+        "name": "The Kite Residences",
+        "image": {
+          "src": "/images/tower-the-kite-residences.avif",
+          "alt": "Illustration of The Kite Residences: a residential tower with an angular, kite-like crown and diagonal white facade lines"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, near Park View Tower",
+        "homes": "2 to 4‑bed apartments and penthouses"
+      },
+      {
+        "name": "Oasis Residences",
+        "image": {
+          "src": "/images/tower-oasis-residences.avif",
+          "alt": "Illustration of Oasis Residences: a residential tower with planted sky gardens and duplex terraces stepping up the facade"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, near Reem Central Park",
+        "homes": "Apartments, duplexes and sky villas",
+        "nearby": "Reem Central Park"
+      },
+      {
+        "name": "Azure",
+        "image": {
+          "src": "/images/tower-azure.avif",
+          "alt": "Illustration of Azure: a 29-storey tower of deep azure-blue glass with white horizontal floor bands on a podium"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, near Sun and Sky Towers",
+        "homes": "Mainly 1 and 2‑bed apartments by Al Masaood Developments",
+        "parking": "Covered podium parking"
+      },
+      {
+        "name": "Sea Face Tower",
+        "image": {
+          "src": "/images/tower-sea-face-tower.avif",
+          "alt": "Illustration of Sea Face Tower: a slim residential tower of sea-green glass with thin white mullions, facing the sea"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi",
+        "homes": "1 to 3‑bed apartments",
+        "parking": "Covered parking"
+      },
+      {
+        "name": "Sea Side Tower",
+        "image": {
+          "src": "/images/tower-sea-side-tower.avif",
+          "alt": "Illustration of Sea Side Tower: a residential tower with curved white balconies stacked like waves, beside the shoreline"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi",
+        "homes": "2 and 3‑bed apartments",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Play area",
+          "24-hour security"
+        ],
+        "nearby": "Shams Boutik and Reem Central Park"
+      },
+      {
+        "name": "Sea View Tower",
+        "image": {
+          "src": "/images/tower-sea-view-tower.avif",
+          "alt": "Illustration of Sea View Tower: a square residential tower with grey stone cladding and large picture windows looking over the water"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi",
+        "homes": "1 to 3‑bed apartments",
+        "parking": "Three-level basement parking"
+      },
+      {
+        "name": "Al Beed Tower",
+        "image": {
+          "src": "/images/tower-al-beed-tower.avif",
+          "alt": "Illustration of Al Beed Tower: a small nine-storey white residential building with sky villas on top, near taller towers"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, near Oceanscape",
+        "homes": "Apartments and sky villas"
+      },
+      {
+        "name": "Al Jeel Towers",
+        "image": {
+          "src": "/images/tower-al-jeel-towers.avif",
+          "alt": "Illustration of Al Jeel Towers: two adjoining mid-rise residential towers in beige and grey with a rooftop pool between them"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, two adjoining towers",
+        "homes": "1 to 3‑bed apartments",
+        "facilities": [
+          "Rooftop pool",
+          "Gym",
+          "24-hour security"
+        ],
+        "nearby": "Shams Boutik, about five minutes' walk"
+      },
+      {
+        "name": "Al Wifaq Tower",
+        "image": {
+          "src": "/images/tower-al-wifaq-tower.avif",
+          "alt": "Illustration of Al Wifaq Tower: a mid-rise residential tower with a grid of rust-red and cream panels on a quiet street"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, Al Oud Street",
+        "homes": "1 to 3‑bed apartments",
+        "parking": "Covered parking for residents",
+        "nearby": "Shams Boutik, a short drive"
+      },
+      {
+        "name": "Burj Al Shams",
+        "image": {
+          "src": "/images/tower-burj-al-shams.avif",
+          "alt": "Illustration of Burj Al Shams: a residential tower in warm gold-tinted glass with a tapered crown"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi",
+        "homes": "2 and 3‑bed apartments"
+      },
+      {
+        "name": "Eclipse Twin Towers",
+        "image": {
+          "src": "/images/tower-eclipse-twin-towers.avif",
+          "alt": "Illustration of Eclipse Twin Towers: twin residential towers with dark glass and curved corners, rising from one shared podium"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, twin towers on a shared podium",
+        "homes": "1 to 3‑bed apartments",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Play area",
+          "24-hour security"
+        ],
+        "parking": "Covered parking"
+      },
+      {
+        "name": "Reem Diamond",
+        "image": {
+          "src": "/images/tower-reem-diamond.avif",
+          "alt": "Illustration of Reem Diamond: a faceted residential tower whose glass facade is cut into diamond-shaped panels"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, near Al Rayfah and Al Oud streets",
+        "facilities": [
+          "Infinity pool",
+          "Gym",
+          "Rooftop deck",
+          "Private gardens"
+        ],
+        "parking": "Basement parking"
+      },
+      {
+        "name": "One Reem Island",
+        "image": {
+          "src": "/images/tower-one-reem-island.avif",
+          "alt": "Illustration of One Reem Island: a beachfront residential tower with white curved balconies and penthouses at the top"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi, on the beachfront",
+        "homes": "2 and 3‑bed apartments and penthouses"
+      },
+      {
+        "name": "Reem Five",
+        "image": {
+          "src": "/images/tower-reem-five.avif",
+          "alt": "Illustration of Reem Five: a modern mid-rise apartment building with charcoal frames and timber-look balcony panels"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi",
+        "homes": "Studios, 1 and 2‑bed apartments by SAAS Properties"
+      },
+      {
+        "name": "Reem Nine",
+        "image": {
+          "src": "/images/tower-reem-nine.avif",
+          "alt": "Illustration of Reem Nine: a 20-storey apartment tower with white vertical fins and grey glass, on a waterfront"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi",
+        "homes": "1 to 3‑bed apartments by SAAS Properties"
+      },
+      {
+        "name": "Reem Eleven",
+        "image": {
+          "src": "/images/tower-reem-eleven.avif",
+          "alt": "Illustration of Reem Eleven: a 25-storey apartment tower in white and pale grey with recessed balconies"
+        },
+        "district": "Shams",
+        "location": "Shams Abu Dhabi",
+        "homes": "Studios and 1 to 3‑bed apartments by SAAS Properties"
+      },
+      {
+        "name": "Sky Gardens",
+        "image": {
+          "src": "/images/tower-sky-gardens.avif",
+          "alt": "Illustration of Sky Gardens: a residential tower with green planted sky gardens every few floors, near a marina"
+        },
+        "district": "Shams",
+        "location": "Al Reem Island, next to the marina",
+        "homes": "1 to 3‑bed apartments and sky duplexes"
+      },
+      {
         "name": "Marina Heights",
         "image": {
           "src": "/images/tower-marina-heights.avif",
-          "alt": "Marina Heights, Reem Island"
+          "alt": "Illustration of Marina Heights: a tall residential tower of dark blue glass with a slim white vertical spine, on a marina"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -335,7 +608,7 @@
         "name": "Marina Heights 2",
         "image": {
           "src": "/images/tower-marina-heights-2.avif",
-          "alt": "Marina Heights 2, Reem Island"
+          "alt": "Illustration of Marina Heights 2: a tall tower of light green-tinted glass with horizontal white balcony bands, on a marina promenade"
         },
         "location": "Marina Square",
         "homes": "Studios to 2‑bed apartments, 5‑bed penthouses",
@@ -353,7 +626,7 @@
         "name": "Marina Blue Tower",
         "image": {
           "src": "/images/tower-marina-blue-tower.avif",
-          "alt": "Marina Blue Tower, Reem Island"
+          "alt": "Illustration of Marina Blue Tower: a slim tower of vivid blue glass with a curved, sail-like crown"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -363,7 +636,7 @@
         "name": "Ocean Terrace",
         "image": {
           "src": "/images/tower-ocean-terrace.avif",
-          "alt": "Ocean Terrace, Reem Island"
+          "alt": "Illustration of Ocean Terrace: a stepped tower with cascading terraces planted with greenery, wider at the base"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -373,7 +646,7 @@
         "name": "Tala Tower",
         "image": {
           "src": "/images/tower-tala-tower.avif",
-          "alt": "Tala Tower, Reem Island"
+          "alt": "Illustration of Tala Tower: an extremely tall, very slim residential tower in pale grey glass with a flat crown, much taller than its neighbours"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -383,7 +656,7 @@
         "name": "RAK Tower",
         "image": {
           "src": "/images/tower-rak-tower.avif",
-          "alt": "RAK Tower, Reem Island"
+          "alt": "Illustration of RAK Tower: a square-plan tower in champagne glass with a stepped crown of three setbacks"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -393,7 +666,7 @@
         "name": "Burooj Views",
         "image": {
           "src": "/images/tower-burooj-views.avif",
-          "alt": "Burooj Views, Reem Island"
+          "alt": "Illustration of Burooj Views: a cluster of three mid-rise towers with coloured accent panels in teal, orange and blue"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -403,7 +676,7 @@
         "name": "MAG 5",
         "image": {
           "src": "/images/tower-mag-5.avif",
-          "alt": "MAG 5, Reem Island"
+          "alt": "Illustration of MAG 5: a modern white tower with vertical white fins giving a striped effect"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -413,7 +686,7 @@
         "name": "Al Maha Tower",
         "image": {
           "src": "/images/tower-al-maha-tower.avif",
-          "alt": "Al Maha Tower, Reem Island"
+          "alt": "Illustration of Al Maha Tower: a sand-coloured tower with arched window surrounds and a modern Arabian look"
         },
         "district": "Marina Square",
         "location": "Marina Square",
@@ -423,17 +696,48 @@
         "name": "Al Durrah Tower",
         "image": {
           "src": "/images/tower-al-durrah-tower.avif",
-          "alt": "Al Durrah Tower, Reem Island"
+          "alt": "Illustration of Al Durrah Tower: a white tower with a rounded, pearl-like illuminated crown"
         },
         "district": "Marina Square",
         "location": "Marina Square",
         "nearby": "Marina Square promenade"
       },
       {
+        "name": "Bay View Tower",
+        "image": {
+          "src": "/images/tower-bay-view-tower.avif",
+          "alt": "Illustration of Bay View Tower: a residential tower with a curved glass facade overlooking a bay"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square, off Khor Azeez Street",
+        "homes": "2 and 3‑bed apartments",
+        "facilities": [
+          "Pool",
+          "Health club",
+          "Play area"
+        ]
+      },
+      {
+        "name": "A3 Tower",
+        "image": {
+          "src": "/images/tower-a3-tower.avif",
+          "alt": "Illustration of A3 Tower: two matching ten-floor apartment buildings in sand-coloured panels with a pool between them"
+        },
+        "district": "Marina Square",
+        "location": "Marina Square, two 10-floor buildings (A3A and A3B)",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Play area",
+          "Supermarket"
+        ],
+        "parking": "Basement parking"
+      },
+      {
         "name": "Sigma Tower",
         "image": {
           "src": "/images/tower-sigma-tower.avif",
-          "alt": "Sigma Tower, Reem Island"
+          "alt": "Illustration of Sigma Tower: a pair of angular towers with faceted dark grey and silver glass, linked by a podium"
         },
         "location": "Solaris Towers, Al Rayfah Street",
         "homes": "Studios to 3‑bed apartments, 4‑bed penthouses",
@@ -451,44 +755,42 @@
         "name": "Hydra Avenue Towers",
         "image": {
           "src": "/images/tower-hydra-avenue-towers.avif",
-          "alt": "Hydra Avenue Towers, Reem Island"
+          "alt": "Illustration of Hydra Avenue Towers: a row of modern towers of varying heights on a shared podium, grey and white with glass corners"
         },
         "district": "City of Lights",
-        "location": "City of Lights"
+        "location": "City of Lights (towers C4, C5 and C6)"
       },
       {
         "name": "Horizon Towers",
         "image": {
           "src": "/images/tower-horizon-towers.avif",
-          "alt": "Horizon Towers, Reem Island"
+          "alt": "Illustration of Horizon Towers: a group of four towers with strong horizontal white floor bands and dark glass"
         },
         "district": "City of Lights",
         "location": "City of Lights"
       },
       {
-        "name": "Boardwalk Residence",
-        "image": {
-          "src": "/images/tower-boardwalk-residence.avif",
-          "alt": "Boardwalk Residence, Reem Island"
-        },
-        "district": "City of Lights",
-        "location": "City of Lights waterfront"
-      },
-      {
         "name": "Marina Bay",
         "image": {
           "src": "/images/tower-marina-bay.avif",
-          "alt": "Marina Bay, Reem Island"
+          "alt": "Illustration of Marina Bay: twin towers with flowing curved glass facades that bulge outward at mid height"
         },
         "district": "City of Lights",
-        "location": "City of Lights",
-        "homes": "Developed by DAMAC"
+        "location": "City of Lights (towers C2 and C3)",
+        "homes": "1 to 3‑bed apartments by Mismak Properties",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Sauna and steam room",
+          "Play area"
+        ],
+        "parking": "Covered parking for residents"
       },
       {
         "name": "Radiant Bay",
         "image": {
           "src": "/images/tower-radiant-bay.avif",
-          "alt": "Radiant Bay, Reem Island"
+          "alt": "Illustration of Radiant Bay: a modern tower with alternating white and charcoal panels and floor-to-ceiling windows"
         },
         "district": "City of Lights",
         "location": "Radiant Square, City of Lights"
@@ -497,7 +799,7 @@
         "name": "Radiant Boulevard",
         "image": {
           "src": "/images/tower-radiant-boulevard.avif",
-          "alt": "Radiant Boulevard, Reem Island"
+          "alt": "Illustration of Radiant Boulevard: a mid-rise residential block along a tree-lined boulevard, beige panels and black balcony rails"
         },
         "district": "City of Lights",
         "location": "Radiant Square, City of Lights"
@@ -506,7 +808,7 @@
         "name": "Radiant Height",
         "image": {
           "src": "/images/tower-radiant-height.avif",
-          "alt": "Radiant Height, Reem Island"
+          "alt": "Illustration of Radiant Height: a tall tower with a diagonal grid of white structural lines over blue glass"
         },
         "district": "City of Lights",
         "location": "Radiant Square, City of Lights"
@@ -515,16 +817,245 @@
         "name": "Radiant Viewz 1",
         "image": {
           "src": "/images/tower-radiant-viewz-1.avif",
-          "alt": "Radiant Viewz 1, Reem Island"
+          "alt": "Illustration of Radiant Viewz 1: a tower with angled, zigzag balconies in white and pale wood tones"
         },
         "district": "City of Lights",
         "location": "Radiant Square, City of Lights"
       },
       {
+        "name": "Radiant Viewz 2",
+        "image": {
+          "src": "/images/tower-radiant-viewz-2.avif",
+          "alt": "Illustration of Radiant Viewz 2: a residential tower with angled white balconies and pale wood-tone panels, its twin tower behind"
+        },
+        "district": "City of Lights",
+        "location": "Radiant Square, City of Lights",
+        "homes": "1 to 3‑bed apartments and duplexes"
+      },
+      {
+        "name": "The Wave",
+        "image": {
+          "src": "/images/tower-the-wave.avif",
+          "alt": "Illustration of The Wave: a long residential building whose roofline rises and falls in a wave, on a marina promenade"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi, on the marina promenade",
+        "homes": "1 to 3‑bed apartments, 4‑bed penthouses and townhouses",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Basketball court",
+          "Play area"
+        ],
+        "parking": "Covered parking",
+        "nearby": "GEMS World Academy"
+      },
+      {
+        "name": "Marina Bay by DAMAC",
+        "image": {
+          "src": "/images/tower-marina-bay-by-damac.avif",
+          "alt": "Illustration of Marina Bay by DAMAC: two residential towers with smooth curved white bands and blue glass beside the water"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi, on the waterfront",
+        "homes": "1 to 3‑bed apartments by DAMAC"
+      },
+      {
+        "name": "RDK Towers",
+        "image": {
+          "src": "/images/tower-rdk-towers.avif",
+          "alt": "Illustration of RDK Towers: three slim residential towers of different heights in grey and white"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi, three towers",
+        "homes": "Studios, 1 and 2‑bed apartments and penthouses"
+      },
+      {
+        "name": "Al Reem Bay Towers",
+        "image": {
+          "src": "/images/tower-al-reem-bay-towers.avif",
+          "alt": "Illustration of Al Reem Bay Towers: two residential towers in pale stone with vertical glass strips, near a large mall"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi, near Reem Mall (towers 1 and 2)",
+        "homes": "1 to 3‑bed apartments",
+        "nearby": "Reem Mall"
+      },
+      {
+        "name": "Marafid Tower",
+        "image": {
+          "src": "/images/tower-marafid-tower.avif",
+          "alt": "Illustration of Marafid Tower: a residential tower with a bold chequered facade of white and dark grey panels"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi, Ras Ar Ranqiyah Street (plot C18)",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Play area"
+        ],
+        "parking": "Covered parking",
+        "nearby": "Reem Mall"
+      },
+      {
+        "name": "Baheen Tower",
+        "image": {
+          "src": "/images/tower-baheen-tower.avif",
+          "alt": "Illustration of Baheen Tower: a mid-rise residential tower in beige with dark window frames beside a canal"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi, beside the canal near Reem Mall",
+        "homes": "1 and 2‑bed apartments",
+        "facilities": [
+          "Pool",
+          "Sauna and jacuzzi",
+          "Gym",
+          "Play area"
+        ],
+        "nearby": "Reem Mall"
+      },
+      {
+        "name": "Najmat Tower C1",
+        "image": {
+          "src": "/images/tower-najmat-tower-c1.avif",
+          "alt": "Illustration of Najmat Tower C1: a modern residential tower with townhouse units wrapping its podium and blue glass above"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi",
+        "homes": "1 to 3‑bed apartments and townhouse units"
+      },
+      {
+        "name": "Najmat C10 Tower",
+        "image": {
+          "src": "/images/tower-najmat-c10-tower.avif",
+          "alt": "Illustration of Najmat C10 Tower: a tall residential tower with a strong vertical grid of white columns and tinted glass"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi",
+        "homes": "1 to 4‑bed apartments"
+      },
+      {
+        "name": "Al Muhaimat Tower",
+        "image": {
+          "src": "/images/tower-al-muhaimat-tower.avif",
+          "alt": "Illustration of Al Muhaimat Tower: a residential tower with penthouses under a flat cantilevered roof, sand and glass facade"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi",
+        "homes": "Studios, 1 to 3‑bed apartments and penthouses"
+      },
+      {
+        "name": "Wafra Residential Tower",
+        "image": {
+          "src": "/images/tower-wafra-residential-tower.avif",
+          "alt": "Illustration of Wafra Residential Tower: a slender residential tower in champagne-coloured glass with a lit crown"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi",
+        "homes": "1 to 3‑bed apartments"
+      },
+      {
+        "name": "Nalaya Villas",
+        "image": {
+          "src": "/images/tower-nalaya-villas.avif",
+          "alt": "Illustration of Nalaya Villas: a small gated community of contemporary white two-storey beachfront villas with palm trees"
+        },
+        "district": "Najmat",
+        "location": "Najmat Abu Dhabi, beachfront villas at the island's southern tip",
+        "homes": "3 to 5‑bed villas, a gated community of 42 homes"
+      },
+      {
+        "name": "Leaf Tower",
+        "image": {
+          "src": "/images/tower-leaf-tower.avif",
+          "alt": "Illustration of Leaf Tower: a residential tower with green leaf-shaped balcony fronts that curve around the facade"
+        },
+        "district": "Tamouh",
+        "location": "Tamouh, Al Rami Street",
+        "homes": "1 to 3‑bed apartments",
+        "facilities": [
+          "Pool",
+          "Spa",
+          "Gym",
+          "Play area"
+        ],
+        "nearby": "Reem Mall"
+      },
+      {
+        "name": "Y Tower",
+        "image": {
+          "src": "/images/tower-y-tower.avif",
+          "alt": "Illustration of Y Tower: a residential tower with a Y-shaped floor plan, three wings of white and glass"
+        },
+        "district": "Tamouh",
+        "location": "Tamouh",
+        "homes": "1 to 3‑bed apartments"
+      },
+      {
+        "name": "Marina Rise Tower",
+        "image": {
+          "src": "/images/tower-marina-rise-tower.avif",
+          "alt": "Illustration of Marina Rise Tower: a 24-floor residential tower above a waterfront podium with shops, on the west side of an island"
+        },
+        "district": "Tamouh",
+        "location": "Tamouh, on the west side of the island",
+        "homes": "233 apartments by Eshraq, with waterfront shops",
+        "nearby": "The Galleria and Cleveland Clinic Abu Dhabi on Al Maryah Island"
+      },
+      {
+        "name": "Julphar Residence",
+        "image": {
+          "src": "/images/tower-julphar-residence.avif",
+          "alt": "Illustration of Julphar Residence: a 23-storey residential tower in white and grey with a landscaped rooftop garden"
+        },
+        "district": "Tamouh",
+        "location": "Tamouh, a 23-storey tower near Al Noor Tower",
+        "homes": "Studios and 1 to 3‑bed apartments by RAK Properties",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Rooftop garden"
+        ],
+        "nearby": "Reem Mall, about five minutes by car"
+      },
+      {
+        "name": "Al Noor Tower",
+        "image": {
+          "src": "/images/tower-al-noor-tower.avif",
+          "alt": "Illustration of Al Noor Tower: a 19-storey residential tower with cream panels and arched window details"
+        },
+        "district": "Tamouh",
+        "location": "Tamouh, near Julphar Residence",
+        "homes": "Studios and 1 to 3‑bed apartments",
+        "facilities": [
+          "Pool",
+          "Jacuzzi",
+          "Gym"
+        ],
+        "parking": "Basement parking",
+        "nearby": "Sorbonne University Abu Dhabi"
+      },
+      {
+        "name": "Canal Residence",
+        "image": {
+          "src": "/images/tower-canal-residence.avif",
+          "alt": "Illustration of Canal Residence: a group of waterfront residential buildings with duplexes stepping down to a canal"
+        },
+        "district": "Tamouh",
+        "location": "Al Reem Island, on the canal facing Al Maryah Island",
+        "homes": "1 to 4‑bed apartments and duplexes",
+        "facilities": [
+          "Pool",
+          "Gym",
+          "Play area"
+        ],
+        "nearby": "Reem Central Park and The Galleria on Al Maryah Island"
+      },
+      {
         "name": "Pixel",
         "image": {
           "src": "/images/tower-pixel.avif",
-          "alt": "Pixel, Reem Island"
+          "alt": "Illustration of Pixel: a cluster of buildings with a playful facade of colourful square panels in red, yellow, green and blue, like pixels"
         },
         "district": "Makers District",
         "location": "Makers District",
@@ -920,7 +1451,7 @@
           "Professional photos and a clear listing on the main property portals",
           "Viewings arranged around you, whether the home is empty or tenanted",
           "Tenant checks before you accept an offer",
-          "The tenancy contract drafted and registered on Tawtheeq",
+          "The tenancy contract drafted and registered with ADGM on AccessRP",
           "Help with the handover, inventory and security deposit"
         ]
       },
@@ -934,7 +1465,7 @@
           "Viewings handled for you, with feedback after each one",
           "Offers negotiated and buyers checked before you commit",
           "Support with the sale agreement, any mortgage settlement and the developer's no-objection certificate",
-          "The transfer of ownership arranged through the Abu Dhabi real estate authorities"
+          "The transfer of ownership registered with the ADGM Registration Authority"
         ]
       }
     ],
@@ -967,7 +1498,7 @@
       "The title deed, or the sale and purchase agreement for an off-plan unit",
       "A copy of the Emirates ID or passport of every owner",
       "A power of attorney if someone is acting for the owner",
-      "For a tenanted property: the current tenancy contract and its Tawtheeq registration",
+      "For a tenanted property: the current tenancy contract and its registration",
       "For a mortgaged property: the name of the bank, so the settlement can be arranged on a sale"
     ],
     "whyTitle": "Why owners list on Reem Island",
@@ -978,7 +1509,7 @@
       ],
       [
         "Every kind of home",
-        "From studios to penthouses in Shams, Marina Square and City of Lights, there are tenants and buyers for every size and budget."
+        "From studios to penthouses in Shams, Marina Square, City of Lights, Najmat and Tamouh, there are tenants and buyers for every size and budget."
       ],
       [
         "Lifestyle on the doorstep",
@@ -1007,8 +1538,8 @@
         "a": "Often, yes, but it depends on the developer's resale rules and how much of the price has been paid. Register the unit and an agent will check what applies to your project."
       },
       {
-        "q": "What is Tawtheeq?",
-        "a": "Tawtheeq is Abu Dhabi's system for registering tenancy contracts. A registered contract protects both landlord and tenant, and tenants need it for things such as utility connections and residence visas."
+        "q": "How are leases on Reem Island registered?",
+        "a": "Reem Island is now part of ADGM, so leases are registered with the ADGM Registration Authority on its AccessRP platform. The landlord or their representative starts the registration and pays the fee, and the tenant approves it online. We can handle this for you."
       }
     ],
     "formTitle": "Register your property"

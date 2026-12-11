@@ -11,7 +11,7 @@ import { getDistricts, getTowers, towerPath } from "@/lib/towers";
 
 const title = "Reem Island Towers: All Residential Buildings in Al Reem";
 const description =
-  "Every residential tower on Al Reem Island, Abu Dhabi, by district: Shams, Marina Square, City of Lights and Makers District. Find apartments to rent or buy.";
+  "Every residential tower on Al Reem Island, Abu Dhabi, by district: Shams, Marina Square, City of Lights, Najmat, Tamouh and Makers District. Rent or buy.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

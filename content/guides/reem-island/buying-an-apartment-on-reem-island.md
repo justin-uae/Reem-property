@@ -7,13 +7,30 @@
     "alt": "Waterfront apartment towers on Reem Island under a clear blue sky",
     "prompt": "Elegant waterfront apartment towers on Reem Island, Abu Dhabi, seen from across calm turquoise water on a clear morning, a wooden boardwalk and young palm trees in the foreground."
   },
-  "related": ["renting-an-apartment-on-reem-island", "living-on-reem-island", "reem-island-vs-saadiyat-island"],
+  "related": [
+    "renting-an-apartment-on-reem-island",
+    "living-on-reem-island",
+    "reem-island-vs-saadiyat-island"
+  ],
   "faqs": [
-    { "q": "Can expats buy property on Reem Island?", "a": "Yes. Reem Island is an investment zone in Abu Dhabi, where foreign nationals can buy freehold property in their own name." },
-    { "q": "How much deposit do I need for a mortgage?", "a": "UAE Central Bank rules set the maximum loan as a share of the property value. For expatriates buying a first home below AED 5 million, banks can usually lend up to 80%, so you need at least 20% plus fees. Check current rules with your bank." },
-    { "q": "Does buying property give me a UAE residence visa?", "a": "Buying property worth AED 2 million or more can make you eligible for a 10-year Golden Visa, subject to the current rules. Lower-value purchases may qualify for other visa types. Confirm with the authorities before you rely on it." },
-    { "q": "Should I buy off-plan or a ready apartment?", "a": "Ready apartments can be lived in or rented out straight away. Off-plan homes usually cost less up front and are paid in stages, but you wait for completion and take on delivery risk. Check the developer's track record and the escrow arrangements." }
-  ]
+    {
+      "q": "Can expats buy property on Reem Island?",
+      "a": "Yes. Reem Island is an investment zone in Abu Dhabi, where foreign nationals can buy freehold property in their own name."
+    },
+    {
+      "q": "How much deposit do I need for a mortgage?",
+      "a": "UAE Central Bank rules set the maximum loan as a share of the property value. For expatriates buying a first home below AED 5 million, banks can usually lend up to 80%, so you need at least 20% plus fees. Check current rules with your bank."
+    },
+    {
+      "q": "Does buying property give me a UAE residence visa?",
+      "a": "Buying property worth AED 2 million or more can make you eligible for a 10-year Golden Visa, subject to the current rules. Lower-value purchases may qualify for other visa types. Confirm with the authorities before you rely on it."
+    },
+    {
+      "q": "Should I buy off-plan or a ready apartment?",
+      "a": "Ready apartments can be lived in or rented out straight away. Off-plan homes usually cost less up front and are paid in stages, but you wait for completion and take on delivery risk. Check the developer's track record and the escrow arrangements."
+    }
+  ],
+  "updated": "2026-12-10"
 }
 ---
 Reem Island is one of the most popular places in Abu Dhabi for expatriates to buy an apartment. It is a designated investment zone, so foreign nationals can own freehold property there, and its central location keeps demand from tenants steady. This guide explains how buying works and what it costs.
@@ -39,13 +56,13 @@ UAE banks offer mortgages to residents and, at some banks, to non-residents. The
 2. **Sign a sale agreement** (memorandum of understanding) setting out the price, deposit and timeline. A deposit, often 10% of the price, is commonly held until transfer.
 3. **Get the developer's no-objection certificate**, confirming there are no unpaid service charges on the unit.
 4. **Arrange your mortgage**, including the bank's valuation, if you are borrowing.
-5. **Transfer ownership** at the property registration office of the Abu Dhabi Department of Municipalities and Transport, where the title is registered in your name.
+5. **Transfer ownership** with the ADGM Registration Authority. Reem Island is now part of Abu Dhabi Global Market (ADGM), so the transfer is registered on ADGM's AccessRP platform, online or at its service centre, and the title deed is issued in your name. See [property transfers under ADGM](/guides/adgm-property-transfer-on-reem-island/).
 
 ## Costs on top of the price
 
 Plan for these extra costs:
 
-- **Registration fee**, charged by the Abu Dhabi authorities when ownership is registered. Check the current rate on the TAMM platform.
+- **Registration fee**, charged by the ADGM Registration Authority when ownership is registered. Check the current rate in ADGM's schedule of fees.
 - **Agency fee**, commonly around 2% of the price on resale purchases.
 - **Mortgage fees**, including the bank's arrangement fee, valuation fee and mortgage registration.
 - **Service charges**, paid every year to maintain the building and its facilities. These vary by building, so ask for the latest figure per square foot.

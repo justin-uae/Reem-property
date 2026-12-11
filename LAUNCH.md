@@ -11,6 +11,42 @@
 - [ ] Budget ranges in the form. These are suggestions, not market data
 - [ ] Privacy notice: draft, needs legal review, a named company, a contact and a retention period
 
+## SEO checklist: what still needs you (10 December 2026)
+
+Done in the site: rent and buy pages by size, furnished, unfurnished, luxury, waterfront, penthouses, ready to move, commercial property, offices for rent and property valuation; district guides for City of Lights, Tamouh and Makers District; guides near Reem Mall, Sorbonne and ADGM; price, cost, ADGM and investing guides; About and editorial policy pages; Rent, Buy and Commercial in the menu; Tawtheeq replaced with ADGM registration; launch-price labels on off-plan pages; illustration labels on tower images; llms.txt.
+
+Details to send (each one stays hidden until it is filled in `content/reem-island.json`):
+
+- [ ] Company name (`brand.companyName`), trade licence or broker permit (`brand.licence`) and office address (`brand.address`)
+- [ ] Phone and WhatsApp (`contact.phone`, `contact.whatsapp`)
+- [ ] Real building photos and floor plans you have the rights to use. All tower and page images are AI illustrations, labelled as such
+- [ ] Agent or author profiles, with a photo and qualifications, if you want named authors on guides
+- [ ] Genuine customer testimonials, with permission to publish
+- [ ] Advertising permit numbers for listings and off-plan projects, if the regulator requires them to be shown
+
+Your actions after upload:
+
+- [ ] Verify the domain in Google Search Console and submit `https://www.reemislandapartments.com/sitemap.xml`
+- [ ] Add the site to Bing Webmaster Tools (it can import from Search Console)
+- [ ] Create a Google Business Profile, if the business has an office that is eligible
+- [ ] Run PageSpeed Insights on the live site: home, a tower, an off-plan project, a guide and a rent page
+- [ ] Backlinks, directory listings and reviews: these are outside the website and need real relationships
+
+Not done, on purpose:
+
+- Prices for each tower: no reliable source gives per-building averages (Bayut showed no listings for some towers). Island-wide averages by size are shown instead, with source and date
+- Service charges, chiller-free and pet-friendly building guides, cheapest and best-for-families towers: these need verified per-building data that was not available
+- Reem Hills district page: the off-plan page already covers it, and a second page would be thin
+- Arabic version: you chose not now
+- Property management page: you did not list it as a service
+
+Check regularly:
+
+- [ ] Prices in `content/prices.json` (Bayut, checked 10 December 2026). Update every three months
+- [ ] ADGM rules quoted in the ADGM guides (5% rent increase cap, landlord pays registration fee, three occupants per bedroom), from ADGM's AccessRP page
+- [ ] ADGM's registration fees for sales: not quoted on the site, which tells readers to check ADGM's schedule of fees
+- [ ] Whether the municipality housing fee applies to Reem Island tenants under ADGM. The site tells readers to check
+
 ## Facts to confirm
 
 Researched from the pages listed under Sources on 1 December 2026. "Portal" means a property portal and no official source was found.
@@ -84,8 +120,13 @@ Kept here for fact approval. Not shown on the site.
 
 ## Towers and off-plan projects
 
-- [ ] Check the 35 towers in the Towers section: names, districts and any details shown. Tower names came from property portals and some details are missing
-- [ ] Check each off-plan project's developer, launch price, payment plan and handover with the developer before launch, and again regularly. Figures came from Bayut's new-projects listing in December 2026
+- [ ] Check the 76 towers in the Towers section: names, districts and any details shown. Tower names came from property portals (Bayut's building directory and its district listings, December 2026) and some details are missing
+- [ ] Districts that portals do not give directly and that were placed from nearby landmarks: Marina Rise Tower, Julphar Residence, Al Noor Tower and Canal Residence (Tamouh), Sky Gardens (Shams). Boardwalk Residence was moved from City of Lights to Shams, which is where Bayut lists it
+- [ ] Left out on purpose: office-only towers (Addax, Omega, Tamouh Tower), towers never built (Tameer Towers) and duplicate names (C4/C5/C6 = Hydra Avenue, C21 = Baheen Tower, Sigma Towers = Sigma Tower, Parkside Towers = Parkside Residence, By The Sea = Al Beed Tower)
+- [ ] Off-plan projects with a handover date already passed but no handover confirmed: Reem Eight, Canal by M and Renad Tower. Move them to the Towers section once handed over
+- [ ] Off-plan projects whose district no source gives (shown as "Reem Island"): Marlin Icon, Aram Tower, Vista 3, Renad Tower, Elie Saab Waterfront, Breeze by Trace, Joud Residence and ONE Residence
+- [ ] Marsa View Residences (IMKAN) has no published prices, types or dates yet
+- [ ] Check each off-plan project's developer, launch price, payment plan and handover with the developer before launch, and again regularly. Figures came from Bayut's and Property Finder's new-projects listings and developer announcements in December 2026
 - [ ] All tower and off-plan images are AI-generated illustrations, not photographs or renders of the real buildings. Approve them or replace them with real photos and the developers' own renders (with permission)
 
 ## Enquiry form

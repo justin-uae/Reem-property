@@ -96,11 +96,7 @@ export default async function LandlordsPage() {
               </div>
               <div id="register" className="scroll-mt-24 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                 <h2 className="sr-only">{page.formTitle}</h2>
-                <LandlordForm
-                  area={area.name}
-                  options={content.form}
-                  towers={towers.map((t) => ({ name: t.name, slug: t.slug, district: t.district }))}
-                />
+                <LandlordForm options={content.form} towers={towers.map((t) => ({ name: t.name, slug: t.slug }))} />
               </div>
               <div>
                 <ul className="grid gap-3">

@@ -17,18 +17,29 @@ export const districts: Record<string, { name: string; slug: string; text: strin
   "City of Lights": {
     name: "City of Lights",
     slug: "city-of-lights",
+    guide: "/guides/city-of-lights-reem-island/",
     nearby: "the Radiant Square towers, neighbourhood shops and Reem Mall in Najmat",
     text: "City of Lights, developed by Tamouh, covers the central and western part of Reem Island between Shams and Marina Square. It includes towers such as Sigma, Hydra Avenue and the Radiant Square buildings, with neighbourhood shops and cafés at street level. Reem Mall and Snow Abu Dhabi are a short drive away in Najmat, and the bridges to Abu Dhabi island and Al Maryah Island are close by.",
   },
-  Tamouh: {
-    name: "Tamouh and City of Lights",
-    slug: "tamouh",
-    nearby: "City of Lights, Marina Square and Reem Mall",
-    text: "Tamouh is the developer behind City of Lights, the part of Reem Island west of Shams with towers such as Sigma, Hydra Avenue and the Radiant Square buildings. It is a quieter, more residential area with a growing number of new projects, and it sits between Shams and Marina Square, so both districts' shops and promenades are within a short drive. Reem Mall and Snow Abu Dhabi are a few minutes away in Najmat.",
+  Najmat: {
+    name: "Najmat Abu Dhabi",
+    slug: "najmat",
+    guide: "/guides/najmat-abu-dhabi/",
+    nearby: "Reem Mall, Snow Abu Dhabi and Mediclinic Reem Mall",
+    text: "Najmat Abu Dhabi is the central district of Reem Island, built around Reem Mall, the island's largest shopping centre, with a Carrefour hypermarket, VOX Cinemas and the indoor Snow Abu Dhabi park. Its towers are generally newer than those in Shams, and Mediclinic Reem Mall and GEMS World Academy are in the district. Parts of Najmat are still being developed, so some homes look over plots that will become buildings or parks.",
   },
+  Tamouh: {
+    name: "Tamouh",
+    slug: "tamouh",
+    guide: "/guides/tamouh-reem-island/",
+    nearby: "Sorbonne University Abu Dhabi, Reem Mall and Al Maryah Island across the canal",
+    text: "Tamouh is the western side of Reem Island, facing Al Maryah Island across the canal. It is home to Sorbonne University Abu Dhabi on Hazza Bin Zayed Street and to towers such as Leaf Tower, Julphar Residence, Al Noor Tower and Canal Residence, and several new projects are under way. ADGM Square, The Galleria and Cleveland Clinic Abu Dhabi are across the water, and Reem Mall in Najmat is a short drive away.",
+  },
+
   "Makers District": {
     name: "Makers District",
     slug: "makers-district",
+    guide: "/guides/makers-district-reem-island/",
     nearby: "the Pixel complex, independent cafés and public spaces",
     text: "Makers District is IMKAN's mixed-use creative neighbourhood on Reem Island, built around Pixel, its colourful complex of apartments, offices, shops and cafés. The district is planned as a walkable place with public spaces, art and independent food outlets at street level, and it has the feel of a small urban quarter rather than a tower cluster. The rest of Reem Island, including Reem Mall and Shams, is a short drive away.",
   },

@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 const links = [
-  ["Towers", "/towers/"],
+  ["Home", "/"],
+  ["Rent", "/apartments-for-rent/"],
+  ["Buy", "/apartments-for-sale/"],
   ["Off-plan", "/off-plan/"],
-  ["Area Guide", "/area-guide/"],
-  ["Abu Dhabi Guides", "/guides/"],
+  ["Towers", "/towers/"],
+  ["Commercial", "/commercial-property/"],
+  ["Guides", "/guides/"],
   ["Landlords", "/landlords/"],
   ["Contact", "/contact/"],
 ];
@@ -52,7 +55,7 @@ export function Nav({ current = "" }: { home?: boolean; current?: string }) {
       </button>
       <ul
         id="main-menu"
-        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full border-y border-line bg-surface px-[clamp(1.25rem,4.5vw,4rem)] py-2 shadow-card lg:static lg:flex lg:gap-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-10`}
+        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full border-y border-line bg-surface px-[clamp(1.25rem,4.5vw,4rem)] py-2 shadow-card lg:static lg:flex lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-8`}
       >
         {links.map(([label, href]) => (
           <li key={href} className="border-b border-line last:border-0 lg:border-0">

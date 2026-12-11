@@ -82,6 +82,11 @@ export default async function Guides() {
             <p className="lead mt-5 max-w-2xl">{description}</p>
             <nav aria-label="Guide topics" className="mt-7">
               <ul className="flex flex-wrap gap-2">
+                <li>
+                  <Link href="/area-guide/" className="inline-flex min-h-11 items-center rounded-full bg-action px-4 font-medium text-on-action transition-colors hover:bg-ink sm:px-5">
+                    Reem Island area guide
+                  </Link>
+                </li>
                 {categories.map((c) => (
                   <li key={c}>
                     <a href={`#${anchor(c)}`} className="inline-flex min-h-11 items-center rounded-full bg-card px-4 font-medium text-ink transition-colors hover:bg-action hover:text-on-action sm:px-5">

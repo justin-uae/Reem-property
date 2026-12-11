@@ -40,7 +40,7 @@ export default async function AreaGuidePage() {
           "@graph": [{ "@type": "WebPage", name: title, description, url: `${siteUrl}/area-guide/`, about: { "@type": "Place", name: "Al Reem Island, Abu Dhabi" } }, breadcrumbJsonLd(crumbs)],
         }}
       />
-      <Header content={content} home={false} current="/area-guide/" />
+      <Header content={content} home={false} current="/guides/" />
       <main>
         <div className="bg-tint">
           <div className="wrap pb-10 pt-6 sm:pt-8 lg:pb-14">

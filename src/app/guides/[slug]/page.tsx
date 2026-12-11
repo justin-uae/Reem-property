@@ -9,7 +9,9 @@ import { Header } from "@/components/Header";
 import { Arrow, Photo } from "@/components/Photo";
 import { Prose } from "@/components/Prose";
 import { getContent, siteUrl } from "@/lib/content";
+import { districts } from "@/lib/districts";
 import { getGuide, getGuides, guidePath } from "@/lib/guides";
+import { getTowers, towerPath } from "@/lib/towers";
 
 export const dynamicParams = false;
 
@@ -51,6 +53,9 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   const related = guide.related.map(getGuide).filter((g) => g !== undefined);
   const sections = guide.blocks.flatMap((b) => (b.type === "h2" ? [b] : []));
   const url = siteUrl + guidePath(guide.slug);
+  // District guides list every tower in the district.
+  const districtKey = Object.keys(districts).find((k) => districts[k].guide === guidePath(guide.slug));
+  const districtTowers = districtKey ? (await getTowers()).filter((t) => t.district === districtKey) : [];
   const organisation = { "@type": "Organization", name: content.brand.companyName || content.brand.name, url: `${siteUrl}/` };
 
   return (
@@ -118,6 +123,37 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
             <div className="max-w-[44rem]">
               <Prose blocks={guide.blocks} />
 
+              {districtTowers.length > 0 && (
+                <section aria-labelledby="district-towers" className="mt-12">
+                  <h2 id="district-towers" className="title-md">Towers in {districts[districtKey!].name}</h2>
+                  <ul className="mt-5 grid gap-x-6 sm:grid-cols-2">
+                    {districtTowers.map((t) => (
+                      <li key={t.slug} className="border-b border-line">
+                        <Link href={towerPath(t.slug)} className="flex min-h-12 items-center justify-between gap-3 font-medium text-ink hover:text-action">
+                          {t.name} <Arrow />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <nav aria-labelledby="find-home" className="mt-12 rounded-3xl border border-line p-6 sm:p-7">
+                <h2 id="find-home" className="text-xl font-semibold text-ink">Find a home on {content.area.name}</h2>
+                <ul className="mt-3 flex flex-wrap gap-2.5">
+                  {[
+                    ["Apartments for rent", "/apartments-for-rent/"],
+                    ["Apartments for sale", "/apartments-for-sale/"],
+                    ["Off-plan projects", "/off-plan/"],
+                    ["All towers", "/towers/"],
+                  ].map(([label, href]) => (
+                    <li key={href}>
+                      <Link href={href} className="inline-flex min-h-11 items-center rounded-full bg-tint px-4 font-medium text-ink hover:text-action">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
               <Faqs faqs={guide.faqs} />
             </div>
 

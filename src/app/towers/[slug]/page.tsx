@@ -42,6 +42,22 @@ const list = (words: string[]) => {
   return w.length < 2 ? w.join("") : `${w.slice(0, -1).join(", ")} and ${w.at(-1)}`;
 };
 
+/** Rent pages for the apartment sizes a tower's "homes" line mentions. */
+function sizesIn(homes: string): [string, string][] {
+  const has = (re: RegExp) => re.test(homes);
+  return (
+    [
+      ["studios", "studio", has(/studio/i)],
+      ["1-bedroom apartments", "1-bedroom", has(/\b1\b|studios to/i)],
+      ["2-bedroom apartments", "2-bedroom", has(/\b2\b|(1|studios) to [3-5]/i)],
+      ["3-bedroom apartments", "3-bedroom", has(/\b3\b|(1|2|studios) to [45]/i)],
+      ["4-bedroom homes", "4-bedroom", has(/\b4\b|to 5/i)],
+    ] as [string, string, boolean][]
+  )
+    .filter(([, , ok]) => ok)
+    .map(([label, slug]) => [label, slug]);
+}
+
 function faqs(t: Tower, districtName: string, nearby: string) {
   return [
     {
@@ -54,8 +70,14 @@ function faqs(t: Tower, districtName: string, nearby: string) {
     },
     {
       q: `How do I rent an apartment in ${t.name}?`,
-      a: `Send us the bedrooms and annual budget you have in mind. An agent will contact you with apartments available in ${t.name}, arrange viewings and guide you through the tenancy contract, deposit and Tawtheeq registration.`,
+      a: `Send us the bedrooms and annual budget you have in mind. An agent will contact you with apartments available in ${t.name}, arrange viewings and guide you through the tenancy contract, deposit and lease registration with ADGM.`,
     },
+    ...(t.homes
+      ? [{ q: `What types of home are in ${t.name}?`, a: `${t.homes.replace(/\.$/, "")}. Tell us the size you need and an agent will check what is available in the building now.` }]
+      : []),
+    ...(t.facilities?.length
+      ? [{ q: `What facilities does ${t.name} have?`, a: `Residents of ${t.name} have ${list(t.facilities)}. Check with the agent what is included in the service charge.` }]
+      : []),
     {
       q: `What is near ${t.name}?`,
       a: t.nearby ? `${t.nearby}. The tower is also close to ${nearby}.` : `The tower is close to ${nearby}.`,
@@ -72,6 +94,7 @@ export default async function TowerPage({ params }: PageProps<"/towers/[slug]">)
   const neighbours = towers.filter((t) => t.district === tower.district && t.slug !== tower.slug).slice(0, 6);
   const more = neighbours.length < 3 ? towers.filter((t) => t.district !== tower.district).slice(0, 3 - neighbours.length) : [];
   const questions = faqs(tower, d.name, d.nearby);
+  const sizes = sizesIn(tower.homes ?? "");
   const url = siteUrl + towerPath(tower.slug);
   const crumbs: [string, string][] = [
     ["Home", "/"],
@@ -135,9 +158,12 @@ export default async function TowerPage({ params }: PageProps<"/towers/[slug]">)
                   Enquire about {tower.name}
                 </a>
               </header>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-line">
-                <Photo image={tower.image} preload sizes="(min-width: 1024px) 52vw, 92vw" />
-              </div>
+              <figure>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-line">
+                  <Photo image={tower.image} preload sizes="(min-width: 1024px) 52vw, 92vw" />
+                </div>
+                <figcaption className="mt-2 text-sm">Illustration, not a photograph of the building.</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -170,14 +196,28 @@ export default async function TowerPage({ params }: PageProps<"/towers/[slug]">)
 
             <h2 className="title-md pt-6">Renting an apartment in {tower.name}</h2>
             <p>
-              Rents in Abu Dhabi are quoted per year and usually paid in one to four cheques, with a refundable security deposit. The tenancy
-              contract is registered with Tawtheeq, which you need for utilities and many government services. Rents in {tower.name} depend on the
-              size, floor, view and whether the apartment is furnished.
+              Rents in Abu Dhabi are quoted per year and usually paid in one to four cheques, with a refundable security deposit. Reem Island is
+              part of ADGM, so the tenancy contract is registered with the ADGM Registration Authority on its AccessRP platform; the landlord
+              starts the registration and pays the fee. Rents in {tower.name} depend on the size, floor, view and whether the apartment is
+              furnished.
             </p>
             <p>
               Our <Link href="/guides/renting-an-apartment-on-reem-island/" className="text-link">guide to renting on Reem Island</Link> explains
-              each step and the costs that are easy to miss.
+              each step, and <Link href="/guides/reem-island-rent-prices/" className="text-link">Reem Island rent prices</Link> shows average
+              rents by size.
             </p>
+            {sizes.length > 0 && (
+              <p>
+                See all{" "}
+                {sizes.map(([label, slug], i) => (
+                  <span key={slug}>
+                    {i > 0 && (i === sizes.length - 1 ? " and " : ", ")}
+                    <Link href={`/apartments-for-rent/${slug}/`} className="text-link">{label}</Link>
+                  </span>
+                ))}{" "}
+                for rent on Reem Island.
+              </p>
+            )}
 
             <h2 className="title-md pt-6">Buying an apartment in {tower.name}</h2>
             <p>
@@ -186,7 +226,8 @@ export default async function TowerPage({ params }: PageProps<"/towers/[slug]">)
               Property worth AED 2 million or more can qualify for the UAE&apos;s 10-year Golden Visa, subject to the current rules.
             </p>
             <p>
-              Read our <Link href="/guides/buying-an-apartment-on-reem-island/" className="text-link">guide to buying on Reem Island</Link>, or
+              Read our <Link href="/guides/buying-an-apartment-on-reem-island/" className="text-link">guide to buying on Reem Island</Link>, see{" "}
+              <Link href="/apartments-for-sale/" className="text-link">apartments for sale on Reem Island</Link> with average prices by size, or
               compare it with <Link href="/off-plan/" className="text-link">off-plan projects on Reem Island</Link>.
             </p>
 
@@ -209,6 +250,10 @@ export default async function TowerPage({ params }: PageProps<"/towers/[slug]">)
             </p>
 
             <Faqs faqs={questions} />
+            <p className="text-sm">
+              Tower details checked December 2026 against developer information and the main property portals. Facilities and homes can change, so
+              confirm the details with an agent before you rent or buy.
+            </p>
           </article>
           <aside id="enquiry" aria-label={`Enquire about ${tower.name}`} className="scroll-mt-24 lg:sticky lg:top-28 lg:self-start">
             <EnquiryForm area={`${content.area.name}, ${content.area.emirate}`} options={content.form} preset={{ name: tower.name, kind: "Building" }} />

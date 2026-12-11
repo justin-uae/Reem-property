@@ -12,7 +12,6 @@ export type Listing = "rent" | "sell";
 export const OCCUPANCY = ["Vacant", "Tenanted", "Owner-occupied"];
 export const FURNISHING = ["Unfurnished", "Furnished", "Partly furnished"];
 export const RELATIONSHIP = ["Owner", "Authorised representative"];
-export const OTHER_BUILDING = "Other building";
 export const priceLabel = (listing: Listing) => (listing === "rent" ? "Expected annual rent (AED)" : "Expected sale price (AED)");
 
 export type PropertyErrors = Partial<Record<"building" | "size" | "price", string>>;

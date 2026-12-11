@@ -7,13 +7,30 @@
     "alt": "Residential towers on Reem Island beside a calm canal with a landscaped waterfront path",
     "prompt": "Wide view of modern residential towers on Reem Island, Abu Dhabi, beside a calm canal with a landscaped waterfront walking path, palm trees and a few distant people walking in early evening light."
   },
-  "related": ["renting-an-apartment-on-reem-island", "reem-island-for-families", "getting-around-reem-island"],
+  "related": [
+    "renting-an-apartment-on-reem-island",
+    "reem-island-for-families",
+    "getting-around-reem-island"
+  ],
   "faqs": [
-    { "q": "Is Reem Island a good place to live?", "a": "For many people, yes. It suits residents who want a modern apartment close to the city centre, with shops, schools, clinics and parks on the island. Traffic at peak times and construction in some districts are the main things to weigh up." },
-    { "q": "Can foreigners buy property on Reem Island?", "a": "Yes. Reem Island is one of Abu Dhabi's investment zones, where foreign nationals can buy freehold property. See our guide to buying an apartment on Reem Island for the steps." },
-    { "q": "Is Reem Island part of Abu Dhabi city?", "a": "Yes. It is a natural island just off the north-east of Abu Dhabi island, linked to the city by several bridges, and it sits inside the city of Abu Dhabi." },
-    { "q": "What types of homes are on Reem Island?", "a": "Mostly apartments in mid-rise and high-rise towers, from studios to four-bedroom units, with some penthouses and townhouses at the base of certain buildings." }
-  ]
+    {
+      "q": "Is Reem Island a good place to live?",
+      "a": "For many people, yes. It suits residents who want a modern apartment close to the city centre, with shops, schools, clinics and parks on the island. Traffic at peak times and construction in some districts are the main things to weigh up."
+    },
+    {
+      "q": "Can foreigners buy property on Reem Island?",
+      "a": "Yes. Reem Island is one of Abu Dhabi's investment zones, where foreign nationals can buy freehold property. See our guide to buying an apartment on Reem Island for the steps."
+    },
+    {
+      "q": "Is Reem Island part of Abu Dhabi city?",
+      "a": "Yes. It is a natural island just off the north-east of Abu Dhabi island, linked to the city by several bridges, and it sits inside the city of Abu Dhabi."
+    },
+    {
+      "q": "What types of homes are on Reem Island?",
+      "a": "Mostly apartments in mid-rise and high-rise towers, from studios to four-bedroom units, with some penthouses and townhouses at the base of certain buildings."
+    }
+  ],
+  "updated": "2026-12-10"
 }
 ---
 Reem Island is one of Abu Dhabi's most popular places to rent or buy an apartment. It sits just off the north-east shore of Abu Dhabi island, a few minutes by bridge from the Tourist Club Area, Al Maryah Island and the Corniche. Over the past two decades it has grown from an empty island into a full neighbourhood of towers, malls, schools and waterfront parks.
@@ -63,7 +80,7 @@ Most residents drive or use taxis and ride-hailing apps. Public buses run on the
 Beyond the rent or purchase price, budget for:
 
 - **Utilities**: electricity and water, and in some buildings a separate district cooling (air conditioning) charge.
-- **Municipality fee**: expatriate tenants in Abu Dhabi pay a municipality housing fee, usually added to the utility bill.
+- **Municipality fee**: Abu Dhabi has charged expatriate tenants a housing fee through the utility bill. Check how it applies to your contract on Reem Island.
 - **Parking**: ask how many spaces come with the apartment, and whether extra spaces cost more.
 - **Internet and TV**: set up separately with a telecoms provider.
 - **Service charges**: paid by owners, not tenants, and they vary by building.

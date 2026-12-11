@@ -1,19 +1,36 @@
 {
   "title": "Renting an apartment on Reem Island: a step-by-step guide",
   "seoTitle": "Renting an Apartment on Reem Island: Step-by-Step Guide",
-  "description": "How to rent an apartment on Reem Island, Abu Dhabi: setting a budget, viewings, cheques, deposits, Tawtheeq registration, utilities and moving in.",
+  "description": "How to rent an apartment on Reem Island, Abu Dhabi: setting a budget, viewings, cheques, deposits, ADGM lease registration, utilities and moving in.",
   "category": "Living on Reem Island",
   "image": {
     "alt": "Bright, empty living room of a Reem Island apartment with floor-to-ceiling windows and a water view",
     "prompt": "Bright, empty modern living room of an apartment in Abu Dhabi with floor-to-ceiling windows overlooking calm turquoise water and nearby towers, light wooden floor, neutral walls, a set of keys on a kitchen counter, soft daylight."
   },
-  "related": ["living-on-reem-island", "buying-an-apartment-on-reem-island", "reem-island-for-young-professionals"],
+  "related": [
+    "living-on-reem-island",
+    "buying-an-apartment-on-reem-island",
+    "reem-island-for-young-professionals"
+  ],
   "faqs": [
-    { "q": "How many cheques do landlords on Reem Island accept?", "a": "It depends on the landlord. One to four cheques a year is common, and some landlords offer a better rent for fewer cheques. Your agent can negotiate this for you." },
-    { "q": "What is Tawtheeq?", "a": "Tawtheeq is Abu Dhabi's system for registering tenancy contracts. A registered contract is needed for things like connecting utilities and sponsoring family residence visas." },
-    { "q": "Is a security deposit refundable?", "a": "Yes. It is returned at the end of the tenancy, minus the cost of any damage beyond normal wear and tear. Take dated photos when you move in." },
-    { "q": "Who pays for maintenance in a rented apartment?", "a": "This is set out in the tenancy contract. Major maintenance is usually the landlord's responsibility, while minor upkeep is often the tenant's. Read the clause before you sign." }
-  ]
+    {
+      "q": "How many cheques do landlords on Reem Island accept?",
+      "a": "It depends on the landlord. One to four cheques a year is common, and some landlords offer a better rent for fewer cheques. Your agent can negotiate this for you."
+    },
+    {
+      "q": "Who registers tenancy contracts on Reem Island?",
+      "a": "Reem Island is now part of ADGM, so leases are registered with the ADGM Registration Authority on its AccessRP platform. The landlord starts the registration and pays the fee, and the tenant approves it online."
+    },
+    {
+      "q": "Is a security deposit refundable?",
+      "a": "Yes. It is returned at the end of the tenancy, minus the cost of any damage beyond normal wear and tear. Take dated photos when you move in."
+    },
+    {
+      "q": "Who pays for maintenance in a rented apartment?",
+      "a": "This is set out in the tenancy contract. Major maintenance is usually the landlord's responsibility, while minor upkeep is often the tenant's. Read the clause before you sign."
+    }
+  ],
+  "updated": "2026-12-10"
 }
 ---
 Renting on Reem Island is straightforward once you know the order of things. This guide walks through each step, from setting a budget to collecting the keys, and flags the costs that are easy to miss.
@@ -51,7 +68,7 @@ You will need a copy of your passport, residence visa and Emirates ID.
 
 ## Step 5: sign and register the contract
 
-Your tenancy contract should be registered with **Tawtheeq**, Abu Dhabi's tenancy registration system. This is usually arranged by the landlord or agent. A registered contract is needed to connect utilities and to sponsor family members for residence visas, so make sure it is done.
+Reem Island is now part of Abu Dhabi Global Market (ADGM), so your tenancy contract is registered with the **ADGM Registration Authority** on its AccessRP platform. The landlord or their representative starts the registration and pays the fee, and you approve the contract online with UAE Pass. A registered contract is needed to connect utilities and to sponsor family members for residence visas, so make sure it is done. See [ADGM tenancy registration](/guides/adgm-tenancy-registration-reem-island/).
 
 Read the contract carefully, especially the clauses on maintenance, renewal, early termination and notice periods.
 
@@ -59,7 +76,7 @@ Read the contract carefully, especially the clauses on maintenance, renewal, ear
 
 Set up electricity and water with the utility company in your name, using your registered contract. If the building uses district cooling, open an account with the cooling provider as well. Arrange internet with a telecoms provider; installation can take a few days, so book early.
 
-Expatriate tenants in Abu Dhabi also pay a municipality housing fee, which is usually added to the utility bill. Check the current rate on the TAMM government services platform.
+Abu Dhabi has charged expatriate tenants a municipality housing fee through the utility bill. Check how it applies to your contract on Reem Island when you open your utility account.
 
 Before moving in, book the service lift with building management and ask about any move-in permit.
 

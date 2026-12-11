@@ -50,6 +50,10 @@ export const contentSchema = z
       name: text,
       logo: image.nullable(),
       companyName: optionalText,
+      /** Trade licence or broker permit, shown on the About page and in the footer once filled in. */
+      licence: optionalText.default(""),
+      /** Office address, shown once filled in. */
+      address: optionalText.default(""),
       colours: z.object({ action: colour, ink: colour, tint: colour, accent: colour }),
     }),
     contact: z.object({ phone, whatsapp: phone, email: z.union([z.email(), z.literal("")]) }),

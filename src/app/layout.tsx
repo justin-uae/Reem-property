@@ -3,6 +3,7 @@ import { Figtree, Marcellus } from "next/font/google";
 import type { CSSProperties } from "react";
 import { getContent, siteUrl } from "@/lib/content";
 import { themeScript } from "@/lib/theme";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
@@ -18,7 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const { colours } = (await getContent()).brand;
+  const { brand, contact } = await getContent();
+  const { colours } = brand;
   const theme = {
     "--brand-action": colours.action,
     "--brand-ink": colours.ink,
@@ -31,7 +33,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {contact.whatsapp && <WhatsAppButton number={contact.whatsapp} />}
+      </body>
     </html>
   );
 }

@@ -30,16 +30,18 @@ export function EnquiryForm({
   options,
   preset = null,
   initialIntent = "rent",
+  initialCategory = "residential",
 }: {
   area: string;
   options: Content["form"];
   preset?: Pick | null;
   initialIntent?: Intent;
+  initialCategory?: Category;
 }) {
   const ready = useSyncExternalStore(noop, () => true, () => false);
 
   const [step, setStep] = useState<Step>("preferences");
-  const [category, setCategory] = useState<Category>("residential");
+  const [category, setCategory] = useState<Category>(initialCategory);
   const [intent, setIntent] = useState<Intent>(initialIntent);
   const [units, setUnits] = useState({ residential: options.bedrooms[0], commercial: options.commercialTypes[0] });
   // Each budget list keeps its own choice, so switching back and forth does not lose one.

@@ -35,6 +35,12 @@ export function towerTitle(name: string) {
 }
 
 export function towerDescription(t: Tower) {
-  const d = `Apartments for rent and sale in ${t.name}, ${t.location}, Reem Island. See the tower's district, nearby amenities and how renting or buying works.`;
-  return d.length <= 160 ? d : `Apartments for rent and sale in ${t.name}, Reem Island, Abu Dhabi. Location, amenities and how renting or buying works.`.slice(0, 160);
+  const homes = t.homes && t.homes.length < 70 && /bed|studio|villa|penthouse/i.test(t.homes) ? t.homes.replace(/\.$/, "").replace(/ by .*$/, "") : "";
+  const options = [
+    homes && `${t.name}, ${t.district}, Reem Island: ${homes.charAt(0).toLowerCase() + homes.slice(1)} for rent and sale. Location, facilities and how renting or buying works.`,
+    homes && `${t.name}, Reem Island: ${homes.charAt(0).toLowerCase() + homes.slice(1)} for rent and sale. Location, facilities and how to rent or buy.`,
+    `Apartments for rent and sale in ${t.name}, ${t.location}, Reem Island. See the tower's district, nearby amenities and how renting or buying works.`,
+    `Apartments for rent and sale in ${t.name}, ${t.district}, Reem Island, Abu Dhabi. Location, amenities and how renting or buying works.`,
+  ];
+  return options.find((d) => d && d.length >= 80 && d.length <= 160) ?? options[3].slice(0, 160);
 }

@@ -52,7 +52,7 @@ export function ProjectCard({ project: p, preload }: { project: Project; preload
         <p className="mt-2">{p.summary}</p>
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-5 text-[0.9375rem]">
           <div>
-            <dt>From</dt>
+            <dt>Launch price from</dt>
             <dd className="font-semibold text-ink">{p.priceFrom.replace(/ \(.*\)$/, "")}</dd>
           </div>
           <div>

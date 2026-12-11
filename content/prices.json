@@ -1,0 +1,18 @@
+{
+  "checkedOn": "2026-12-10",
+  "rent": {
+    "label": "Average asking rent per year",
+    "source": "Bayut, Al Reem Island apartments for rent",
+    "url": "https://www.bayut.com/to-rent/apartments/abu-dhabi/al-reem-island/",
+    "beds": { "studio": 69000, "1": 92000, "2": 128000, "3": 166000 },
+    "districts": { "Shams Abu Dhabi": 123000, "Marina Square": 116000, "City of Lights": 109000 }
+  },
+  "sale": {
+    "label": "Average asking price",
+    "source": "Bayut, Al Reem Island apartments for sale (last six months)",
+    "url": "https://www.bayut.com/for-sale/apartments/abu-dhabi/al-reem-island/",
+    "beds": { "studio": 995000, "1": 1515000, "2": 2381000 },
+    "districts": { "Marina Square": 2271000, "Shams Abu Dhabi": 2095000, "City of Lights": 1742000 },
+    "all": 2096000
+  }
+}

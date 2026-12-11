@@ -9,7 +9,7 @@ import { z } from "zod";
  * | tables |, **bold** and [links](/path/).
  */
 
-export const categories = ["Living on Reem Island", "Reem Island districts", "Compare areas", "Nearby areas", "Attractions"] as const;
+export const categories = ["Living on Reem Island", "Renting and buying", "Reem Island districts", "Compare areas", "Nearby areas", "Attractions"] as const;
 
 const header = z.object({
   title: z.string().min(10).max(90),

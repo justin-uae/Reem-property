@@ -10,7 +10,6 @@ import {
   fullPhone,
   MESSAGE_MAX,
   OCCUPANCY,
-  OTHER_BUILDING,
   priceLabel,
   RELATIONSHIP,
   unitLabel,
@@ -26,13 +25,13 @@ import { CountryCode, detectCountry, dialFor } from "./CountryCode";
 import { Field, Select, StepMark, Switch } from "./FormParts";
 
 type Step = "property" | "contact" | "sent";
-export type TowerOption = { name: string; slug: string; district: string };
+export type TowerOption = { name: string; slug: string };
 
 const noop = () => () => {};
 const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
 
 /** Landlords register a property to rent out or sell. Sent to the same contact.php as enquiries. */
-export function LandlordForm({ area, options, towers }: { area: string; options: Content["form"]; towers: TowerOption[] }) {
+export function LandlordForm({ options, towers }: { options: Content["form"]; towers: TowerOption[] }) {
   const ready = useSyncExternalStore(noop, () => true, () => false);
   const bedrooms = options.bedrooms.filter((o) => o !== "Any");
   const commercialTypes = options.commercialTypes.filter((o) => o !== "Any");
@@ -40,11 +39,10 @@ export function LandlordForm({ area, options, towers }: { area: string; options:
   const [step, setStep] = useState<Step>("property");
   const [listing, setListing] = useState<Listing>("rent");
   const [category, setCategory] = useState<Category>("residential");
-  // A link from a tower page (/landlords/?building=sun-tower) starts with that tower chosen.
+  // A link from a tower page (/landlords/?building=sun-tower) starts with that tower's name filled in.
   const presetSlug = useSyncExternalStore(noop, () => new URLSearchParams(location.search).get("building") ?? "", () => "");
-  const [picked, setBuilding] = useState("");
-  const building = picked || (towers.find((t) => t.slug === presetSlug)?.name ?? "");
-  const [otherBuilding, setOtherBuilding] = useState("");
+  const [typed, setBuilding] = useState<string | null>(null);
+  const building = typed ?? towers.find((t) => t.slug === presetSlug)?.name ?? "";
   const [units, setUnits] = useState({ residential: bedrooms[1] ?? bedrooms[0], commercial: commercialTypes[0] });
   const [size, setSize] = useState("");
   const [price, setPrice] = useState("");
@@ -62,8 +60,7 @@ export function LandlordForm({ area, options, towers }: { area: string; options:
   const recaptcha = useRef<ReCAPTCHA>(null);
   const once = useRef({ started: false, inFlight: false, focusStep: false, countryChosen: false });
 
-  const buildingName = building === OTHER_BUILDING ? otherBuilding.trim() : building;
-  const districts = [...new Set(towers.map((t) => t.district))];
+  const buildingName = building.trim();
 
   useEffect(() => {
     detectCountry().then((found) => {
@@ -94,12 +91,10 @@ export function LandlordForm({ area, options, towers }: { area: string; options:
     if (step === "property") {
       started();
       const found = validateProperty({ building: buildingName, size, price });
-      if (!building) found.building = "Choose the building, or choose Other building and type its name.";
       setPropertyErrors(found);
       if (Object.keys(found).length) {
         const first = (["building", "size", "price"] as const).find((f) => found[f]);
-        const id = first === "building" && building === OTHER_BUILDING ? "landlord-other-building" : `landlord-${first}`;
-        document.getElementById(id)?.focus();
+        document.getElementById(`landlord-${first}`)?.focus();
         return;
       }
       go("contact");
@@ -189,7 +184,6 @@ export function LandlordForm({ area, options, towers }: { area: string; options:
           className="text-link mt-4 min-h-11"
           onClick={() => {
             setBuilding("");
-            setOtherBuilding("");
             setSize("");
             setPrice("");
             setContact((c) => ({ ...c, message: "" }));
@@ -241,41 +235,20 @@ export function LandlordForm({ area, options, towers }: { area: string; options:
 
           <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 @md:grid-cols-2 @md:gap-5">
             <div className="@md:col-span-2">
-              <Field id="landlord-building" label={`Building on ${area}`} error={building === OTHER_BUILDING ? undefined : propertyErrors.building}>
+              <Field id="landlord-building" label="Building name" error={propertyErrors.building}>
                 {(a11y) => (
-                  <select {...a11y} className="control control-select" value={building} onChange={(e) => setBuilding(e.target.value)}>
-                    <option value="" disabled>
-                      Choose a building
-                    </option>
-                    {districts.map((d) => (
-                      <optgroup key={d} label={d}>
-                        {towers
-                          .filter((t) => t.district === d)
-                          .map((t) => (
-                            <option key={t.slug}>{t.name}</option>
-                          ))}
-                      </optgroup>
-                    ))}
-                    <option value={OTHER_BUILDING}>Other building (type the name)</option>
-                  </select>
+                  <input
+                    {...a11y}
+                    className="control"
+                    name="building"
+                    maxLength={100}
+                    placeholder="e.g. Sun Tower"
+                    value={building}
+                    onChange={(e) => setBuilding(e.target.value)}
+                  />
                 )}
               </Field>
             </div>
-            {building === OTHER_BUILDING && (
-              <div className="@md:col-span-2">
-                <Field id="landlord-other-building" label="Building name" error={propertyErrors.building}>
-                  {(a11y) => (
-                    <input
-                      {...a11y}
-                      className="control"
-                      maxLength={100}
-                      value={otherBuilding}
-                      onChange={(e) => setOtherBuilding(e.target.value)}
-                    />
-                  )}
-                </Field>
-              </div>
-            )}
             <Select
               label={unitLabel(category)}
               id="landlord-unit"

@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: PageProps<"/off-plan/[slug
   const others = [1, 2, 3].map((n) => projects[(at + n) % projects.length]);
   const url = siteUrl + projectPath(project.slug);
   const facts = [
-    ["From", project.priceFrom],
+    ["Launch price from", project.priceFrom],
     ["Payment plan", project.paymentPlan],
     ["Handover", project.handover],
     ["Property types", project.types],
@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: PageProps<"/off-plan/[slug
               description: project.description,
               url,
               image: [siteUrl + project.image.og],
-              address: { "@type": "PostalAddress", addressLocality: `${project.district}, Reem Island`, addressRegion: "Abu Dhabi", addressCountry: "AE" },
+              address: { "@type": "PostalAddress", addressLocality: project.district === "Reem Island" ? "Reem Island" : `${project.district}, Reem Island`, addressRegion: "Abu Dhabi", addressCountry: "AE" },
             },
             {
               "@type": "BreadcrumbList",
@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: PageProps<"/off-plan/[slug
             <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
               <header>
                 <p className="text-sm font-semibold uppercase tracking-wide text-action">
-                  Off-plan · {project.district}, Reem Island
+                  Off-plan · {project.district === "Reem Island" ? "Reem Island" : `${project.district}, Reem Island`}
                 </p>
                 <h1 className="title-xl mt-3">{project.name}</h1>
                 <p className="lead mt-4">{project.summary}</p>
@@ -118,6 +118,10 @@ export default async function ProjectPage({ params }: PageProps<"/off-plan/[slug
                     </div>
                   ))}
                 </dl>
+                <p className="mt-3 text-sm">
+                  The launch price is the developer&apos;s published starting price. Units still for sale, and resales, may cost more. Details checked{" "}
+                  {new Date(`${project.updated}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.
+                </p>
                 <a href="#enquiry" className="btn btn-primary mt-7 min-h-13 px-8 text-lg">
                   Enquire about {project.name}
                 </a>
